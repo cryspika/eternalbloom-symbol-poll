@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EternalBloom — Guild Symbol Voting ୨୧</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #fff4f9;
+      --bg-pink-soft: #ffeaf3;
+      --card-bg: rgba(255, 251, 254, 0.96);
+      --primary: #ec4899;
+      --primary-hover: #db2777;
+      --leaf: #3f8f6b;
+      --leaf-dark: #235d43;
+      --leaf-soft: #cbe8d8;
+      --leaf-softer: #eaf7ef;
+      --rose-deep: #9d174d;
+      --rose-dark: #831843;
+      --cream: #fffbfd;
+      --text-main: #283b32;
+      --text-muted: #7a5869;
+      --border: #f472b6;
+      --border-soft: #f9a8d4;
+      --selected-bg: #fff0f7;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger-bg: #ffe4e6;
+      --danger-text: #be123c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='160' viewBox='0 0 280 160'%3E%3Cg transform='rotate(-14 140 80)'%3E%3Ctext x='18' y='54' fill='%23ec4899' fill-opacity='0.065' font-family='monospace' font-weight='700' font-size='18' letter-spacing='2'%3EEternalBloom%3C/text%3E%3Ctext x='204' y='52' fill='%233f8f6b' fill-opacity='0.075' font-family='sans-serif' font-size='11'%3E୨୧%3C/text%3E%3Ctext x='74' y='124' fill='%23ec4899' fill-opacity='0.065' font-family='monospace' font-weight='700' font-size='18' letter-spacing='2'%3EEternalBloom%3C/text%3E%3Ctext x='260' y='122' fill='%233f8f6b' fill-opacity='0.075' font-family='sans-serif' font-size='11'%3E୨୧%3C/text%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(to right, rgba(244, 114, 182, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 114, 182, 0.14) 1px, transparent 1px),
+        radial-gradient(circle at top, #fff7fb 0%, #ffe8f2 55%, #fff3f8 100%);
+      background-repeat: repeat, repeat, repeat, no-repeat;
+      background-size: 280px 160px, 16px 16px, 16px 16px, cover;
+      background-attachment: fixed;
+      color: var(--text-main);
+      padding: 28px 16px 64px;
+      display: flex;
+      justify-content: center;
+      image-rendering: pixelated;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 640px;
+      background: var(--card-bg);
+      border: 3px solid var(--leaf-dark);
+      box-shadow:
+        0 0 0 3px var(--leaf-soft),
+        8px 8px 0px var(--border-soft);
+      border-radius: 4px;
+      padding: 28px 24px 34px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lang-bar {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .lang-btn {
+      font-family: 'Silkscreen', monospace;
+      border: 2px solid var(--leaf-soft);
+      background: #ffffff;
+      color: var(--leaf-dark);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 2px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--border-soft);
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--primary);
+      color: var(--rose-deep);
+      background: #fff5f9;
+      transform: translate(-1px, -1px);
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      border-color: var(--rose-dark);
+      color: #ffffff;
+      box-shadow: 2px 2px 0px var(--leaf-dark);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 26px;
+      padding-bottom: 18px;
+      border-bottom: 2px dashed var(--leaf-soft);
+    }
+
+    .ribbon-top {
+      font-family: 'Silkscreen', monospace;
+      font-size: 11px;
+      color: var(--leaf);
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+      user-select: none;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'Silkscreen', monospace;
+      background: var(--leaf-softer);
+      border: 2px solid var(--leaf);
+      color: var(--leaf-dark);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 2px;
+      box-shadow: 3px 3px 0px var(--border-soft);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Silkscreen', monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--rose-dark);
+      text-shadow: 2px 2px 0px var(--leaf-soft);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 530px;
+      margin: 0 auto;
+    }
+
+    .section {
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-family: 'Silkscreen', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--leaf-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    .step-num {
+      background: var(--leaf);
+      border: 2px solid var(--leaf-dark);
+      color: #ffffff;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 5px;
+      border-radius: 2px;
+      font-size: 11px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 2px 2px 0px var(--border-soft);
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      gap: 12px;
+    }
+
+    .input-group label {
+      display: block;
+      font-family: 'Silkscreen', monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 2px solid var(--leaf-soft);
+      border-radius: 2px;
+      font-size: 14px;
+      background: var(--cream);
+      color: var(--text-main);
+      box-shadow: inset 2px 2px 0px var(--leaf-softer);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 3px 3px 0px var(--border-soft);
+    }
+
+    .position-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .pos-card {
+      border: 2px solid var(--leaf-soft);
+      background: var(--cream);
+      border-radius: 2px;
+      padding: 11px 12px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--leaf-softer);
+      transition: transform 0.08s, border-color 0.15s, background 0.15s;
+      text-align: center;
+    }
+
+    .pos-card:hover {
+      border-color: var(--primary);
+      background: #fff5f9;
+      transform: translate(-1px, -1px);
+    }
+
+    .pos-card.active {
+      border-color: var(--primary);
+      background: var(--selected-bg);
+      box-shadow: 4px 4px 0px var(--leaf-soft);
+    }
+
+    .pos-title {
+      font-family: 'Silkscreen', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--rose-dark);
+    }
+
+    .pos-example {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      word-break: break-all;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .symbol-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .symbol-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 2px solid var(--leaf-soft);
+      background: var(--cream);
+      border-radius: 2px;
+      padding: 11px 13px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--leaf-softer);
+      transition: transform 0.08s, border-color 0.15s, background 0.15s;
+      gap: 10px;
+    }
+
+    .symbol-card:hover {
+      border-color: var(--primary);
+      background: #fff7fb;
+      transform: translate(-1px, -1px);
+    }
+
+    .symbol-card.active {
+      border-color: var(--primary);
+      background: var(--selected-bg);
+      box-shadow: 4px 4px 0px var(--leaf);
+    }
+
+    .symbol-card.over-limit {
+      border-color: #fb7185;
+      background: #fff1f2;
+    }
+
+    .symbol-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .radio-circle {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--leaf);
+      background: #ffffff;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .symbol-card.active .radio-circle {
+      border-color: var(--primary);
+      background: #fce7f3;
+    }
+
+    .symbol-card.active .radio-circle::after {
+      content: "✿";
+      font-size: 11px;
+      line-height: 1;
+      color: var(--primary);
+    }
+
+    .preview-box {
+      min-width: 0;
+    }
+
+    .preview-name {
+      font-size: 17px;
+      font-weight: 600;
+      color: #283b32;
+      word-break: break-all;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .symbol-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .symbol-tag {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .char-pill {
+      font-family: 'Silkscreen', monospace;
+      font-size: 9.5px;
+      padding: 3px 7px;
+      border-radius: 2px;
+      background: var(--leaf-softer);
+      border: 1px solid var(--leaf-soft);
+      color: var(--leaf-dark);
+    }
+
+    .char-pill.warn {
+      background: var(--warn-bg);
+      border-color: #fcd34d;
+      color: var(--warn-text);
+    }
+
+    .char-pill.over {
+      background: var(--danger-bg);
+      border-color: #fda4af;
+      color: var(--danger-text);
+    }
+
+    .symbol-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .copy-btn {
+      font-family: 'Silkscreen', monospace;
+      background: #ffffff;
+      border: 2px solid var(--leaf);
+      color: var(--leaf-dark);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 2px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--border-soft);
+      transition: transform 0.08s, background 0.15s;
+    }
+
+    .copy-btn:hover {
+      background: #fce7f3;
+      border-color: var(--primary);
+      color: var(--rose-deep);
+      transform: translate(-1px, -1px);
+    }
+
+    .copy-btn.copied {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #166534;
+      box-shadow: 2px 2px 0px #86efac;
+    }
+
+    .summary-banner {
+      background: linear-gradient(135deg, #fff1f8 0%, var(--leaf-softer) 100%);
+      border: 2px solid var(--leaf-dark);
+      box-shadow: 4px 4px 0px var(--border-soft);
+      border-radius: 2px;
+      padding: 16px 14px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .summary-banner.over {
+      background: #fff1f2;
+      border-color: #be123c;
+      box-shadow: 4px 4px 0px #fecdd3;
+    }
+
+    .summary-label {
+      font-family: 'Silkscreen', monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .summary-result {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--rose-deep);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      word-break: break-all;
+    }
+
+    .summary-counter {
+      margin-top: 8px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 11px;
+      color: var(--leaf-dark);
+    }
+
+    .summary-sub {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .summary-counter.warn {
+      color: var(--warn-text);
+    }
+
+    .summary-counter.over {
+      color: var(--danger-text);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid var(--rose-dark);
+      border-radius: 2px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: 'Silkscreen', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 4px 4px 0px var(--leaf-dark);
+      transition: transform 0.08s, background 0.15s;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-hover);
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px var(--leaf-dark);
+    }
+
+    .submit-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--leaf-dark);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 2px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: var(--leaf-softer);
+      color: var(--leaf-dark);
+      border: 2px solid var(--leaf);
+      box-shadow: 3px 3px 0px var(--border-soft);
+    }
+
+    .status-msg.error {
+      display: block;
+      background: #ffe4e6;
+      color: #9f1239;
+      border: 2px solid #fb7185;
+      box-shadow: 3px 3px 0px #fecdd3;
+    }
+
+    .hint-box {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--leaf-softer);
+      border: 2px dashed var(--leaf-soft);
+      padding: 11px 13px;
+      border-radius: 2px;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    .footer-bow {
+      text-align: center;
+      margin-top: 20px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 10px;
+      color: var(--leaf);
+      letter-spacing: 1.5px;
+      user-select: none;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px 16px 26px;
+      }
+      h1 {
+        font-size: 19px;
+      }
+      .input-row {
+        grid-template-columns: 105px 1fr;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="lang-bar" id="langBar">
+      <button type="button" class="lang-btn active" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="es">ES</button>
+      <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+      <button type="button" class="lang-btn" data-lang="fr">FR</button>
+      <button type="button" class="lang-btn" data-lang="id">ID</button>
+    </div>
+
+    <div class="header">
+      <div class="ribbon-top">✿ ୨୧ [ ETERNALBLOOM ] ୨୧ ✿</div>
+      <div class="badge" id="badgeText">ETERNALBLOOM • GUILD DISPLAY NAME POLL</div>
+      <h1 id="mainTitle">Guild Symbol Voting</h1>
+      <p class="subtitle" id="subTitle">Enter your server & in-game name to preview your display name and nickname counter (server prefix excluded; counter shows <b>/20</b>, up to <b>40 units</b> with special/fancy characters) before voting.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="step-num">1</span> <span id="step1Title">Enter Your Server & In-Game Name</span></div>
+      <div class="input-row">
+        <div class="input-group">
+          <label for="serverInput" id="serverLabel">Server</label>
+          <input type="text" id="serverInput" placeholder="s123" value="s123" maxlength="15" />
+        </div>
+        <div class="input-group">
+          <label for="nameInput" id="nameLabel">Member Name</label>
+          <input type="text" id="nameInput" placeholder="Your Name" value="Your Name" maxlength="40" />
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="step-num">2</span> <span id="step2Title">Choose Symbol Position (Also Voted)</span></div>
+      <div class="position-grid">
+        <div class="pos-card active" data-pos="Front">
+          <div class="pos-title" id="posFrontTitle">Symbol in Front</div>
+          <div class="pos-example" id="exFront">s123.ᵉᵇ᭡Your Name</div>
+        </div>
+        <div class="pos-card" data-pos="Back">
+          <div class="pos-title" id="posBackTitle">Symbol at Back</div>
+          <div class="pos-example" id="exBack">s123.Your Nameᵉᵇ᭡</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="step-num">3</span> <span id="step3Title">Choose Your Favorite Symbol</span></div>
+      <div class="symbol-list" id="symbolList"></div>
+      <div class="hint-box" id="hintBox">
+        💡 <b>Tip:</b> The in-game counter shows <b>/20</b>, but using special/fancy characters can push the count up to <b>40 units</b> (plain ASCII = 1 unit, non-ASCII/superscript = 2 units, fancy math script = 4 units). Server prefix (e.g. <code>s109.</code>) is not counted in the nickname limit. Click <b>Copy</b> to copy just the nickname and test in-game!
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="step-num">4</span> <span id="step4Title">Notes / Suggestions (Optional)</span></div>
+      <textarea id="noteInput" rows="2" placeholder="e.g. Too long for my name, spacing ideas, etc."></textarea>
+    </div>
+
+    <div class="summary-banner" id="summaryBanner">
+      <div class="summary-label" id="summaryLabel">Your Current Selection:</div>
+      <div class="summary-result" id="finalPreview">s123.ᵉᵇ᭡Your Name</div>
+      <div class="summary-counter" id="finalCounter">14 / 40 game units</div>
+      <div class="summary-sub" id="finalSub">12 visual characters (nickname only)</div>
+    </div>
+
+    <button class="submit-btn" id="submitBtn" type="button">Submit Vote ୨୧</button>
+    <div class="status-msg" id="statusMsg"></div>
+
+    <div class="footer-bow">✿ ୨୧ ── ETERNALBLOOM GARDEN ── ୨୧ ✿</div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyxljnrLaJnHpS15NLkKqR665USk_q1Y1nv-8WP0ixw0cCsXynnqumwDCZ1AtGUBwGykw/exec";
+    const MAX_UNITS = 40;
+    const DEFAULT_NAME = "Your Name";
+
+    const I18N = {
+      en: {
+        badge: "ETERNALBLOOM • GUILD DISPLAY NAME POLL",
+        title: "Guild Symbol Voting",
+        subtitle: "Enter your server & in-game name to preview your display name and nickname counter (server prefix excluded; counter shows <b>/20</b>, up to <b>40 units</b> with special/fancy characters) before voting.",
+        step1: "Enter Your Server & In-Game Name",
+        serverLabel: "Server",
+        nameLabel: "Member Name",
+        namePlaceholder: "Your Name",
+        step2: "Choose Symbol Position (Also Voted)",
+        posFront: "Symbol in Front",
+        posBack: "Symbol at Back",
+        step3: "Choose Your Favorite Symbol",
+        hint: "💡 <b>Tip:</b> The in-game counter shows <b>/20</b>, but using special/fancy characters can push the count up to <b>40 units</b> (plain ASCII = 1 unit, non-ASCII/superscript = 2 units, fancy math script = 4 units). Server prefix (e.g. <code>s109.</code>) is not counted in the nickname limit. Click <b>Copy</b> to copy just the nickname and test in-game!",
+        step4: "Notes / Suggestions (Optional)",
+        notePlaceholder: "e.g. Too long for my name, spacing ideas, etc.",
+        summaryLabel: "Your Current Selection:",
+        unitsWord: "game units",
+        unitsShort: "units",
+        visualChars: (n) => `${n} visual character${n === 1 ? "" : "s"} (nickname only)`,
+        tooLong: "TOO LONG",
+        exceededMsg: (n) => `Exceeds limit by ${n} unit${n === 1 ? "" : "s"}!`,
+        copy: "Copy",
+        copied: "Copied!",
+        submit: "Submit Vote ୨୧",
+        submitting: "Submitting vote...",
+        errMissing: "Please enter both your Server and Member Name first.",
+        errGeneric: "Error submitting vote: ",
+        successSubmitted: "Your vote has been submitted!",
+        successUpdated: "Your vote has been updated!",
+        labels: [
+          "Sparkle Butterfly (ઇଓ˖)",
+          "Plain Butterfly (ઇଓ)",
+          "Script EB + Dot (・𝓔𝓑)",
+          "Tiny eb Dots (˙ᵋᵝ˙)",
+          "Superscript eb + Ornament (ᵉᵇ᭡)",
+          "Superscript eb + Star (ᵉᵇ⋆)",
+          "Sparkle eb + Swirl (๋ᵉᵇ ๋𝆺𝅥)"
+        ]
+      },
+      es: {
+        badge: "ETERNALBLOOM • VOTACIÓN DEL GREMIO",
+        title: "Guild Symbol Voting",
+        subtitle: "Escribe tu servidor y nombre para ver la vista previa y el contador del apodo (sin contar el servidor; muestra <b>/20</b>, hasta <b>40 unidades</b> con caracteres especiales/decorativos) antes de votar.",
+        step1: "Ingresa tu Servidor y Nombre",
+        serverLabel: "Servidor",
+        nameLabel: "Nombre del Miembro",
+        namePlaceholder: "Tu Nombre",
+        step2: "Elige la Posición del Símbolo (También se vota)",
+        posFront: "Símbolo Adelante",
+        posBack: "Símbolo Atrás",
+        step3: "Elige tu Símbolo Favorito",
+        hint: "💡 <b>Consejo:</b> El contador del juego muestra <b>/20</b>, pero con caracteres especiales o fuentes decorativas puede subir hasta <b>40 unidades</b> (ASCII normal = 1, no-ASCII/superíndice = 2, cursiva matemática = 4). El prefijo del servidor (ej. <code>s109.</code>) no cuenta. ¡Usa <b>Copiar</b> para copiar solo el apodo y probar en el juego!",
+        step4: "Notas / Sugerencias (Opcional)",
+        notePlaceholder: "Ej. Muy largo para mi nombre, sugerencia de espacio...",
+        summaryLabel: "Tu Selección Actual:",
+        unitsWord: "unidades de juego",
+        unitsShort: "unid.",
+        visualChars: (n) => `${n} caracter${n === 1 ? "" : "es"} visual${n === 1 ? "" : "es"} (solo apodo)`,
+        tooLong: "MUY LARGO",
+        exceededMsg: (n) => `¡Excede el límite por ${n} unidad${n === 1 ? "" : "es"}!`,
+        copy: "Copiar",
+        copied: "¡Copiado!",
+        submit: "Enviar Voto ୨୧",
+        submitting: "Enviando voto...",
+        errMissing: "Por favor ingresa tu Servidor y Nombre primero.",
+        errGeneric: "Error al enviar el voto: ",
+        successSubmitted: "¡Tu voto ha sido enviado!",
+        successUpdated: "¡Tu voto ha sido actualizado!",
+        labels: [
+          "Mariposa Brillante (ઇଓ˖)",
+          "Mariposa Simple (ઇଓ)",
+          "EB Cursiva + Punto (・𝓔𝓑)",
+          "Mini eb con Puntos (˙ᵋᵝ˙)",
+          "Superíndice eb + Ornamento (ᵉᵇ᭡)",
+          "Superíndice eb + Estrella (ᵉᵇ⋆)",
+          "Brillo eb + Espiral (๋ᵉᵇ ๋𝆺𝅥)"
+        ]
+      },
+      ja: {
+        badge: "ETERNALBLOOM • ギルド名シンボル投票",
+        title: "Guild Symbol Voting",
+        subtitle: "サーバーとプレイヤー名を入力すると、プレビューとニックネーム文字数推定値（サーバー表記は対象外・表示は <b>/20</b>、特殊・装飾文字使用時は最大 <b>40ユニット</b>）を確認できます。",
+        step1: "サーバーとプレイヤー名を入力",
+        serverLabel: "サーバー",
+        nameLabel: "プレイヤー名",
+        namePlaceholder: "あなたの名前",
+        step2: "シンボルの位置を選択（こちらも投票対象）",
+        posFront: "名前の前",
+        posBack: "名前の後ろ",
+        step3: "好きなシンボルを選択",
+        hint: "💡 <b>ヒント:</b> ゲーム内の表示は <b>/20</b> ですが、特殊文字や装飾フォントを使うと最大 <b>40ユニット</b> まで上がります（通常ASCII=1、非ASCII/上付き=2、装飾筆記体=4）。<code>s109.</code> などのサーバー表記は含まれません。<b>コピー</b>でニックネーム部分だけコピーしてゲーム内で試してください！",
+        step4: "メモ・提案（任意）",
+        notePlaceholder: "例：名前が長くて文字数オーバーする、スペースの提案など",
+        summaryLabel: "現在の選択プレビュー:",
+        unitsWord: "ゲーム内ユニット",
+        unitsShort: "ユニット",
+        visualChars: (n) => `表示文字数 ${n} 文字（ニックネームのみ）`,
+        tooLong: "上限オーバー",
+        exceededMsg: (n) => `上限を ${n} ユニット超過しています！`,
+        copy: "コピー",
+        copied: "コピー完了",
+        submit: "投票を送信 ୨୧",
+        submitting: "送信中...",
+        errMissing: "先にサーバーとプレイヤー名を入力してください。",
+        errGeneric: "送信エラー: ",
+        successSubmitted: "投票が完了しました！",
+        successUpdated: "投票内容を更新しました！",
+        labels: [
+          "キラキラ蝶々 (ઇଓ˖)",
+          "シンプル蝶々 (ઇଓ)",
+          "筆記体 EB + ドット (・𝓔𝓑)",
+          "ミニ eb ドット (˙ᵋᵝ˙)",
+          "上付き eb + 装飾 (ᵉᵇ᭡)",
+          "上付き eb + スター (ᵉᵇ⋆)",
+          "キラキラ eb + スワール (๋ᵉᵇ ๋𝆺𝅥)"
+        ]
+      },
+      fr: {
+        badge: "ETERNALBLOOM • VOTE DU TAG DE GUILDE",
+        title: "Guild Symbol Voting",
+        subtitle: "Entrez votre serveur et pseudo pour prévisualiser l'affichage et le compteur du pseudo (hors serveur ; affiche <b>/20</b>, jusqu'à <b>40 unités</b> avec caractères spéciaux/décoratifs) avant de voter.",
+        step1: "Entrez votre Serveur et Pseudo",
+        serverLabel: "Serveur",
+        nameLabel: "Nom du Membre",
+        namePlaceholder: "Votre Nom",
+        step2: "Choisissez la Position du Symbole (Aussi votée)",
+        posFront: "Symbole Devant",
+        posBack: "Symbole Derrière",
+        step3: "Choisissez votre Symbole Préféré",
+        hint: "💡 <b>Astuce :</b> Le compteur en jeu affiche <b>/20</b>, mais l'usage de caractères spéciaux ou polices décoratives peut monter jusqu'à <b>40 unités</b> (ASCII = 1, non-ASCII/exposant = 2, police math/script = 4). Le préfixe serveur (ex. <code>s109.</code>) n'est pas compté. Cliquez sur <b>Copier</b> pour copier uniquement le pseudo et tester en jeu !",
+        step4: "Notes / Suggestions (Optionnel)",
+        notePlaceholder: "Ex. Trop long pour mon pseudo, idée d'espace...",
+        summaryLabel: "Votre Sélection Actuelle :",
+        unitsWord: "unités de jeu",
+        unitsShort: "unités",
+        visualChars: (n) => `${n} caractère${n === 1 ? "" : "s"} visuel${n === 1 ? "" : "s"} (pseudo seul)`,
+        tooLong: "TROP LONG",
+        exceededMsg: (n) => `Dépasse la limite de ${n} unité${n === 1 ? "" : "s"} !`,
+        copy: "Copier",
+        copied: "Copié !",
+        submit: "Envoyer le Vote ୨୧",
+        submitting: "Envoi en cours...",
+        errMissing: "Veuillez d'abord renseigner votre serveur et votre pseudo.",
+        errGeneric: "Erreur lors de l'envoi : ",
+        successSubmitted: "Votre vote a bien été enregistré !",
+        successUpdated: "Votre vote a bien été mis à jour !",
+        labels: [
+          "Papillon Étincelant (ઇଓ˖)",
+          "Papillon Simple (ઇଓ)",
+          "EB Cursif + Point (・𝓔𝓑)",
+          "Mini eb Points (˙ᵋᵝ˙)",
+          "Exposant eb + Ornement (ᵉᵇ᭡)",
+          "Exposant eb + Étoile (ᵉᵇ⋆)",
+          "Étincelle eb + Volute (๋ᵉᵇ ๋𝆺𝅥)"
+        ]
+      },
+      id: {
+        badge: "ETERNALBLOOM • GUILD DISPLAY NAME POLL",
+        title: "Guild Symbol Voting",
+        subtitle: "Ketik server & nama kamu untuk melihat <i>live preview</i> dan hitungan nickname (awalan server tidak dihitung; counter tampil <b>/20</b>, bisa sampai <b>40 unit</b> jika pakai karakter khusus/fancy) sebelum voting.",
+        step1: "Masukkan Server & Nama Kamu",
+        serverLabel: "Server",
+        nameLabel: "Nama Member",
+        namePlaceholder: "Your Name",
+        step2: "Pilih Posisi Simbol (Ikut Divoting)",
+        posFront: "Simbol di Depan",
+        posBack: "Simbol di Belakang",
+        step3: "Pilih Kandidat Simbol",
+        hint: "💡 <b>Tips:</b> Counter di game bertuliskan <b>/20</b>, tapi jika memakai karakter khusus/fancy hitungannya bisa sampai <b>40 unit</b> (ASCII standar = 1 unit, non-ASCII/superscript = 2 unit, huruf fancy math script = 4 unit). Awalan server (mis. <code>s109.</code>) tidak dihitung. Klik <b>Copy</b> untuk menyalin nickname-nya saja dan tes langsung di game!",
+        step4: "Catatan / Usulan Tambahan (Opsional)",
+        notePlaceholder: "Misal: karakter kepanjangan di game, atau usulan spasi...",
+        summaryLabel: "Pilihan Kamu Saat Ini:",
+        unitsWord: "unit game",
+        unitsShort: "units",
+        visualChars: (n) => `${n} karakter visual (nickname saja)`,
+        tooLong: "KEPANJANGAN",
+        exceededMsg: (n) => `Melebihi batas ${n} unit!`,
+        copy: "Copy",
+        copied: "Copied!",
+        submit: "Kirim Vote Sekarang ୨୧",
+        submitting: "Mengirim vote...",
+        errMissing: "Harap isi Server dan Nama Member terlebih dahulu.",
+        errGeneric: "Terjadi kesalahan saat mengirim vote: ",
+        successSubmitted: "Vote kamu berhasil terkirim!",
+        successUpdated: "Vote kamu berhasil diperbarui!",
+        labels: [
+          "Kupu-kupu Sparkle (ઇଓ˖)",
+          "Kupu-kupu Polos (ઇଓ)",
+          "Script EB + Dot (・𝓔𝓑)",
+          "Tiny eb Dots (˙ᵋᵝ˙)",
+          "Superscript eb + Ornament (ᵉᵇ᭡)",
+          "Superscript eb + Star (ᵉᵇ⋆)",
+          "Sparkle eb + Swirl (๋ᵉᵇ ๋𝆺𝅥)"
+        ]
+      }
+    };
+
+    const CANDIDATES = [
+      { id: "Option 1: ઇଓ˖", front: "ઇଓ˖", back: "˖ઇଓ" },
+      { id: "Option 2: ઇଓ", front: "ઇଓ", back: "ઇଓ" },
+      { id: "Option 3: ・𝓔𝓑", front: "𝓔𝓑・", back: " ・𝓔𝓑" },
+      { id: "Option 4: ˙ᵋᵝ˙", front: "˙ᵋᵝ˙", back: " ˙ᵋᵝ˙" },
+      { id: "Option 5: ᵉᵇ᭡", front: "ᵉᵇ᭡", back: "ᵉᵇ᭡" },
+      { id: "Option 6: ᵉᵇ⋆", front: "ᵉᵇ⋆", back: "ᵉᵇ⋆" },
+      { id: "Option 7: ๋ᵉᵇ ๋𝆺𝅥", front: "๋ᵉᵇ ๋𝆺𝅥", back: " ๋ᵉᵇ ๋𝆺𝅥" }
+    ];
+
+    let currentLang = "en";
+    let selectedPosition = "Front";
+    let selectedIndex = 4;
+
+    const serverInput = document.getElementById("serverInput");
+    const nameInput = document.getElementById("nameInput");
+    const symbolListEl = document.getElementById("symbolList");
+    const finalPreviewEl = document.getElementById("finalPreview");
+    const finalCounterEl = document.getElementById("finalCounter");
+    const finalSubEl = document.getElementById("finalSub");
+    const summaryBannerEl = document.getElementById("summaryBanner");
+    const submitBtn = document.getElementById("submitBtn");
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      const t = I18N[lang];
+      document.getElementById("badgeText").textContent = t.badge;
+      document.getElementById("mainTitle").textContent = t.title;
+      document.getElementById("subTitle").innerHTML = t.subtitle;
+      document.getElementById("step1Title").textContent = t.step1;
+      document.getElementById("serverLabel").textContent = t.serverLabel;
+      document.getElementById("nameLabel").textContent = t.nameLabel;
+      nameInput.placeholder = t.namePlaceholder;
+      document.getElementById("step2Title").textContent = t.step2;
+      document.getElementById("posFrontTitle").textContent = t.posFront;
+      document.getElementById("posBackTitle").textContent = t.posBack;
+      document.getElementById("step3Title").textContent = t.step3;
+      document.getElementById("hintBox").innerHTML = t.hint;
+      document.getElementById("step4Title").textContent = t.step4;
+      document.getElementById("noteInput").placeholder = t.notePlaceholder;
+      document.getElementById("summaryLabel").textContent = t.summaryLabel;
+      submitBtn.textContent = t.submit;
+
+      renderAll();
+    }
+
+    function countVisualChars(str) {
+      return [...str].length;
+    }
+
+    function calcGameUnits(str) {
+      let total = 0;
+      for (const ch of str) {
+        const cp = ch.codePointAt(0);
+        if (cp <= 0x7f) {
+          total += 1;
+        } else if (cp >= 0x1d400 && cp <= 0x1d7ff) {
+          total += 4;
+        } else {
+          total += 2;
+        }
+      }
+      return total;
+    }
+
+    function getStatusClass(units) {
+      if (units > MAX_UNITS) return "over";
+      if (units >= MAX_UNITS - 5) return "warn";
+      return "";
+    }
+
+    function getNicknameOnly(candidate, pos) {
+      const name = nameInput.value.trim() || DEFAULT_NAME;
+      return pos === "Front" ? `${candidate.front}${name}` : `${name}${candidate.back}`;
+    }
+
+    function formatDisplayName(candidate, pos) {
+      const srv = serverInput.value.trim() || "s123";
+      return `${srv}.${getNicknameOnly(candidate, pos)}`;
+    }
+
+    function copyToClipboard(text, btn) {
+      const t = I18N[currentLang];
+      const onSuccess = () => {
+        btn.textContent = t.copied;
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = I18N[currentLang].copy;
+          btn.classList.remove("copied");
+        }, 1400);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+      } else {
+        fallbackCopy(text, onSuccess);
+      }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      onSuccess();
+    }
+
+    function renderAll() {
+      const t = I18N[currentLang];
+      const activeCand = CANDIDATES[selectedIndex];
+      document.getElementById("exFront").textContent = formatDisplayName(activeCand, "Front");
+      document.getElementById("exBack").textContent = formatDisplayName(activeCand, "Back");
+
+      symbolListEl.innerHTML = "";
+      CANDIDATES.forEach((cand, idx) => {
+        const formatted = formatDisplayName(cand, selectedPosition);
+        const nickOnly = getNicknameOnly(cand, selectedPosition);
+        const gameUnits = calcGameUnits(nickOnly);
+        const visualLen = countVisualChars(nickOnly);
+        const statusCls = getStatusClass(gameUnits);
+        const isOver = gameUnits > MAX_UNITS;
+
+        const card = document.createElement("div");
+        card.className = `symbol-card ${idx === selectedIndex ? "active" : ""} ${isOver ? "over-limit" : ""}`;
+        card.addEventListener("click", () => {
+          selectedIndex = idx;
+          renderAll();
+        });
+
+        const left = document.createElement("div");
+        left.className = "symbol-left";
+
+        const radio = document.createElement("div");
+        radio.className = "radio-circle";
+
+        const previewBox = document.createElement("div");
+        previewBox.className = "preview-box";
+
+        const previewName = document.createElement("div");
+        previewName.className = "preview-name";
+        previewName.textContent = formatted;
+
+        const meta = document.createElement("div");
+        meta.className = "symbol-meta";
+
+        const tag = document.createElement("span");
+        tag.className = "symbol-tag";
+        tag.textContent = t.labels[idx];
+
+        const pill = document.createElement("span");
+        pill.className = `char-pill ${statusCls}`;
+        pill.textContent = `${gameUnits}/${MAX_UNITS} ${t.unitsShort} (${visualLen} ch)${isOver ? " • " + t.tooLong : ""}`;
+
+        meta.appendChild(tag);
+        meta.appendChild(pill);
+        previewBox.appendChild(previewName);
+        previewBox.appendChild(meta);
+        left.appendChild(radio);
+        left.appendChild(previewBox);
+
+        const right = document.createElement("div");
+        right.className = "symbol-right";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "copy-btn";
+        copyBtn.textContent = t.copy;
+        copyBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          copyToClipboard(nickOnly, copyBtn);
+        });
+
+        right.appendChild(copyBtn);
+        card.appendChild(left);
+        card.appendChild(right);
+        symbolListEl.appendChild(card);
+      });
+
+      const finalText = formatDisplayName(activeCand, selectedPosition);
+      const finalNick = getNicknameOnly(activeCand, selectedPosition);
+      const finalUnits = calcGameUnits(finalNick);
+      const finalVisual = countVisualChars(finalNick);
+      const finalStatus = getStatusClass(finalUnits);
+
+      finalPreviewEl.textContent = finalText;
+      summaryBannerEl.className = `summary-banner ${finalUnits > MAX_UNITS ? "over" : ""}`;
+      finalCounterEl.className = `summary-counter ${finalStatus}`;
+      finalCounterEl.textContent =
+        finalUnits > MAX_UNITS
+          ? `${finalUnits} / ${MAX_UNITS} ${t.unitsWord} (${t.exceededMsg(finalUnits - MAX_UNITS)})`
+          : `${finalUnits} / ${MAX_UNITS} ${t.unitsWord}`;
+      finalSubEl.textContent = t.visualChars(finalVisual);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    document.querySelectorAll(".pos-card").forEach(card => {
+      card.addEventListener("click", () => {
+        selectedPosition = card.dataset.pos;
+        document.querySelectorAll(".pos-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        renderAll();
+      });
+    });
+
+    submitBtn.addEventListener("click", async () => {
+      const t = I18N[currentLang];
+      const server = serverInput.value.trim();
+      const memberName = nameInput.value.trim();
+      const noteInputEl = document.getElementById("noteInput");
+      const statusEl = document.getElementById("statusMsg");
+
+      if (!server || !memberName) {
+        statusEl.className = "status-msg error";
+        statusEl.textContent = t.errMissing;
+        return;
+      }
+
+      const chosen = CANDIDATES[selectedIndex];
+      const previewFinal = formatDisplayName(chosen, selectedPosition);
+      const nickOnly = getNicknameOnly(chosen, selectedPosition);
+      const gameUnits = calcGameUnits(nickOnly);
+      const visualLen = countVisualChars(nickOnly);
+      const userNote = noteInputEl.value.trim();
+      const noteWithMeta = gameUnits > MAX_UNITS
+        ? `${userNote ? userNote + " | " : ""}[nick: ${gameUnits}/${MAX_UNITS} units, ${visualLen} ch - OVER LIMIT] (${currentLang.toUpperCase()})`
+        : `${userNote ? userNote + " | " : ""}[nick: ${gameUnits}/${MAX_UNITS} units, ${visualLen} ch] (${currentLang.toUpperCase()})`;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = t.submitting;
+      statusEl.style.display = "none";
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            server,
+            memberName,
+            symbolId: chosen.id,
+            position: selectedPosition,
+            previewFinal,
+            note: noteWithMeta
+          })
+        });
+
+        const result = await response.json();
+        if (result.status === "success" || result.status === "updated") {
+          statusEl.className = "status-msg success";
+          const msgText = result.status === "updated" ? t.successUpdated : t.successSubmitted;
+          statusEl.textContent = `୨୧ ${msgText} (${previewFinal} • ${gameUnits}/${MAX_UNITS} ${t.unitsShort})`;
+        } else {
+          throw new Error(result.message || "Failed to save vote.");
+        }
+      } catch (err) {
+        statusEl.className = "status-msg error";
+        statusEl.textContent = t.errGeneric + err.message;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = I18N[currentLang].submit;
+      }
+    });
+
+    serverInput.addEventListener("input", renderAll);
+    nameInput.addEventListener("input", renderAll);
+
+    setLanguage("en");
+  </script>
+</body>
+</html>
