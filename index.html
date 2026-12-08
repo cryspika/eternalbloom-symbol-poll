@@ -547,6 +547,109 @@
       user-select: none;
     }
 
+    /* Pixel Modal Pop-up */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(40, 59, 50, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+      animation: fadeIn 0.15s ease-out;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #fffbfd;
+      border: 3px solid var(--leaf-dark);
+      box-shadow:
+        0 0 0 3px var(--leaf-soft),
+        8px 8px 0px var(--primary);
+      border-radius: 4px;
+      padding: 24px 20px 22px;
+      text-align: center;
+      animation: popIn 0.16s ease-out;
+    }
+
+    .modal-ribbon {
+      font-family: 'Silkscreen', monospace;
+      font-size: 11px;
+      color: var(--leaf);
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-family: 'Silkscreen', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--rose-dark);
+      text-shadow: 2px 2px 0px var(--leaf-soft);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .modal-body {
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .modal-preview-pill {
+      display: inline-block;
+      background: var(--leaf-softer);
+      border: 2px solid var(--leaf);
+      color: var(--rose-deep);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 2px;
+      margin-bottom: 18px;
+      word-break: break-all;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .modal-close-btn {
+      font-family: 'Silkscreen', monospace;
+      background: var(--primary);
+      border: 2px solid var(--rose-dark);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 24px;
+      border-radius: 2px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--leaf-dark);
+      transition: transform 0.08s, background 0.15s;
+    }
+
+    .modal-close-btn:hover {
+      background: var(--primary-hover);
+      transform: translate(-1px, -1px);
+    }
+
+    .modal-close-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--leaf-dark);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
     @media (max-width: 480px) {
       .container {
         padding: 20px 16px 26px;
@@ -633,6 +736,19 @@
     <div class="footer-bow">✿ ୨୧ ── ETERNALBLOOM GARDEN ── ୨୧ ✿</div>
   </div>
 
+  <!-- Pop-up Modal -->
+  <div class="modal-backdrop" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-ribbon">✿ ୨୧ ETERNALBLOOM ୨୧ ✿</div>
+      <div class="modal-title" id="modalTitle">Vote Submitted!</div>
+      <div class="modal-body" id="modalBody">Thank you so much for participating in our guild symbol poll!</div>
+      <div class="modal-preview-pill" id="modalPreview">s123.ᵉᵇ᭡Your Name</div>
+      <div>
+        <button type="button" class="modal-close-btn" id="modalCloseBtn">OK ୨୧</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyxljnrLaJnHpS15NLkKqR665USk_q1Y1nv-8WP0ixw0cCsXynnqumwDCZ1AtGUBwGykw/exec";
     const MAX_UNITS = 40;
@@ -668,6 +784,10 @@
         errGeneric: "Error submitting vote: ",
         successSubmitted: "Your vote has been submitted!",
         successUpdated: "Your vote has been updated!",
+        modalTitleSubmitted: "Vote Submitted! ୨୧",
+        modalTitleUpdated: "Vote Updated! ୨୧",
+        modalThanks: "Thank you so much for participating in EternalBloom's guild symbol poll! ♡",
+        modalOk: "OK ୨୧",
         labels: [
           "Sparkle Butterfly (ઇଓ˖)",
           "Plain Butterfly (ઇଓ)",
@@ -707,6 +827,10 @@
         errGeneric: "Error al enviar el voto: ",
         successSubmitted: "¡Tu voto ha sido enviado!",
         successUpdated: "¡Tu voto ha sido actualizado!",
+        modalTitleSubmitted: "¡Voto Enviado! ୨୧",
+        modalTitleUpdated: "¡Voto Actualizado! ୨୧",
+        modalThanks: "¡Muchas gracias por participar en la votación de símbolos de EternalBloom! ♡",
+        modalOk: "Listo ୨୧",
         labels: [
           "Mariposa Brillante (ઇଓ˖)",
           "Mariposa Simple (ઇଓ)",
@@ -746,6 +870,10 @@
         errGeneric: "送信エラー: ",
         successSubmitted: "投票が完了しました！",
         successUpdated: "投票内容を更新しました！",
+        modalTitleSubmitted: "投票完了！ ୨୧",
+        modalTitleUpdated: "投票を更新しました！ ୨୧",
+        modalThanks: "EternalBloomのギルドシンボル投票にご参加いただきありがとうございます！♡",
+        modalOk: "OK ୨୧",
         labels: [
           "キラキラ蝶々 (ઇଓ˖)",
           "シンプル蝶々 (ઇଓ)",
@@ -785,6 +913,10 @@
         errGeneric: "Erreur lors de l'envoi : ",
         successSubmitted: "Votre vote a bien été enregistré !",
         successUpdated: "Votre vote a bien été mis à jour !",
+        modalTitleSubmitted: "Vote Enregistré ! ୨୧",
+        modalTitleUpdated: "Vote Mis à Jour ! ୨୧",
+        modalThanks: "Merci beaucoup d'avoir participé au sondage d'EternalBloom ! ♡",
+        modalOk: "OK ୨୧",
         labels: [
           "Papillon Étincelant (ઇଓ˖)",
           "Papillon Simple (ઇଓ)",
@@ -824,6 +956,10 @@
         errGeneric: "Terjadi kesalahan saat mengirim vote: ",
         successSubmitted: "Vote kamu berhasil terkirim!",
         successUpdated: "Vote kamu berhasil diperbarui!",
+        modalTitleSubmitted: "Sudah Berhasil Submit! ୨୧",
+        modalTitleUpdated: "Vote Berhasil Diperbarui! ୨୧",
+        modalThanks: "Terima kasih banyak atas partisipasinya di voting simbol guild EternalBloom! ♡",
+        modalOk: "Oke ୨୧",
         labels: [
           "Kupu-kupu Sparkle (ઇଓ˖)",
           "Kupu-kupu Polos (ઇଓ)",
@@ -858,6 +994,30 @@
     const finalSubEl = document.getElementById("finalSub");
     const summaryBannerEl = document.getElementById("summaryBanner");
     const submitBtn = document.getElementById("submitBtn");
+
+    const successModalEl = document.getElementById("successModal");
+    const modalTitleEl = document.getElementById("modalTitle");
+    const modalBodyEl = document.getElementById("modalBody");
+    const modalPreviewEl = document.getElementById("modalPreview");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+    function showSuccessModal(isUpdated, previewText) {
+      const t = I18N[currentLang];
+      modalTitleEl.textContent = isUpdated ? t.modalTitleUpdated : t.modalTitleSubmitted;
+      modalBodyEl.textContent = t.modalThanks;
+      modalPreviewEl.textContent = previewText;
+      modalCloseBtn.textContent = t.modalOk;
+      successModalEl.classList.add("show");
+    }
+
+    function hideSuccessModal() {
+      successModalEl.classList.remove("show");
+    }
+
+    modalCloseBtn.addEventListener("click", hideSuccessModal);
+    successModalEl.addEventListener("click", (e) => {
+      if (e.target === successModalEl) hideSuccessModal();
+    });
 
     function setLanguage(lang) {
       if (!I18N[lang]) return;
@@ -1096,9 +1256,11 @@
 
         const result = await response.json();
         if (result.status === "success" || result.status === "updated") {
+          const isUpdated = result.status === "updated";
           statusEl.className = "status-msg success";
-          const msgText = result.status === "updated" ? t.successUpdated : t.successSubmitted;
+          const msgText = isUpdated ? t.successUpdated : t.successSubmitted;
           statusEl.textContent = `୨୧ ${msgText} (${previewFinal} • ${gameUnits}/${MAX_UNITS} ${t.unitsShort})`;
+          showSuccessModal(isUpdated, previewFinal);
         } else {
           throw new Error(result.message || "Failed to save vote.");
         }
