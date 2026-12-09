@@ -679,7 +679,7 @@
       <div class="ribbon-top">✿ ୨୧ [ ETERNALBLOOM ] ୨୧ ✿</div>
       <div class="badge" id="badgeText">ETERNALBLOOM • GUILD DISPLAY NAME POLL</div>
       <h1 id="mainTitle">Guild Symbol Voting</h1>
-      <p class="subtitle" id="subTitle">Enter your server & in-game name to preview your display name and nickname counter (server prefix excluded; counter shows <b>/20</b>, up to <b>40 units</b> with special/fancy characters) before voting.</p>
+      <p class="subtitle" id="subTitle">Enter your server & in-game name to preview your display name and nickname counter (server prefix excluded; counter shows <b>/20</b>, up to <b>40 units max</b> even with fancy fonts) before voting.</p>
     </div>
 
     <div class="section">
@@ -701,11 +701,11 @@
       <div class="position-grid">
         <div class="pos-card active" data-pos="Front">
           <div class="pos-title" id="posFrontTitle">Symbol in Front</div>
-          <div class="pos-example" id="exFront">s123.ᵉᵇ᭡Your Name</div>
+          <div class="pos-example" id="exFront">s123.𐙚ᵉᵇ⋆Your Name</div>
         </div>
         <div class="pos-card" data-pos="Back">
           <div class="pos-title" id="posBackTitle">Symbol at Back</div>
-          <div class="pos-example" id="exBack">s123.Your Nameᵉᵇ᭡</div>
+          <div class="pos-example" id="exBack">s123.Your Name⋆𐙚ᵉᵇ</div>
         </div>
       </div>
     </div>
@@ -714,7 +714,7 @@
       <div class="section-title"><span class="step-num">3</span> <span id="step3Title">Choose Your Favorite Symbol</span></div>
       <div class="symbol-list" id="symbolList"></div>
       <div class="hint-box" id="hintBox">
-        💡 <b>Tip:</b> The in-game counter shows <b>/20</b>, but using special/fancy characters can push the count up to <b>40 units</b> (plain ASCII = 1 unit, non-ASCII/superscript = 2 units, fancy math script = 4 units). Server prefix (e.g. <code>s109.</code>) is not counted in the nickname limit. Click <b>Copy</b> to copy just the nickname and test in-game!
+        💡 <b>Tip:</b> The in-game counter shows <b>/20</b> (counted by backspace presses / code units), and even when using fancy fonts the hard cap is <b>40 units max</b> (plain ASCII = 1 unit, non-ASCII/superscript = 2 units, fancy math script = 4 units). Server prefix (e.g. <code>s109.</code>) is not counted. Click <b>Copy</b> to copy just the nickname and test in-game!
       </div>
     </div>
 
@@ -725,9 +725,9 @@
 
     <div class="summary-banner" id="summaryBanner">
       <div class="summary-label" id="summaryLabel">Your Current Selection:</div>
-      <div class="summary-result" id="finalPreview">s123.ᵉᵇ᭡Your Name</div>
-      <div class="summary-counter" id="finalCounter">14 / 40 game units</div>
-      <div class="summary-sub" id="finalSub">12 visual characters (nickname only)</div>
+      <div class="summary-result" id="finalPreview">s123.𐙚ᵉᵇ⋆Your Name</div>
+      <div class="summary-counter" id="finalCounter">17 / 40 game units</div>
+      <div class="summary-sub" id="finalSub">13 visual characters (nickname only)</div>
     </div>
 
     <button class="submit-btn" id="submitBtn" type="button">Submit Vote ୨୧</button>
@@ -742,7 +742,7 @@
       <div class="modal-ribbon">✿ ୨୧ ETERNALBLOOM ୨୧ ✿</div>
       <div class="modal-title" id="modalTitle">Vote Submitted!</div>
       <div class="modal-body" id="modalBody">Thank you so much for participating in our guild symbol poll!</div>
-      <div class="modal-preview-pill" id="modalPreview">s123.ᵉᵇ᭡Your Name</div>
+      <div class="modal-preview-pill" id="modalPreview">s123.𐙚ᵉᵇ⋆Your Name</div>
       <div>
         <button type="button" class="modal-close-btn" id="modalCloseBtn">OK ୨୧</button>
       </div>
@@ -758,7 +758,7 @@
       en: {
         badge: "ETERNALBLOOM • GUILD DISPLAY NAME POLL",
         title: "Guild Symbol Voting",
-        subtitle: "Enter your server & in-game name to preview your display name and nickname counter (server prefix excluded; counter shows <b>/20</b>, up to <b>40 units</b> with special/fancy characters) before voting.",
+        subtitle: "Enter your server & in-game name to preview your display name and nickname counter (server prefix excluded; counter shows <b>/20</b>, up to <b>40 units max</b> even with fancy fonts) before voting.",
         step1: "Enter Your Server & In-Game Name",
         serverLabel: "Server",
         nameLabel: "Member Name",
@@ -767,7 +767,7 @@
         posFront: "Symbol in Front",
         posBack: "Symbol at Back",
         step3: "Choose Your Favorite Symbol",
-        hint: "💡 <b>Tip:</b> The in-game counter shows <b>/20</b>, but using special/fancy characters can push the count up to <b>40 units</b> (plain ASCII = 1 unit, non-ASCII/superscript = 2 units, fancy math script = 4 units). Server prefix (e.g. <code>s109.</code>) is not counted in the nickname limit. Click <b>Copy</b> to copy just the nickname and test in-game!",
+        hint: "💡 <b>Tip:</b> The in-game counter shows <b>/20</b> (counted by backspace presses / code units), and even when using fancy fonts the hard cap is <b>40 units max</b> (plain ASCII = 1 unit, non-ASCII/superscript = 2 units, fancy math script = 4 units). Server prefix (e.g. <code>s109.</code>) is not counted. Click <b>Copy</b> to copy just the nickname and test in-game!",
         step4: "Notes / Suggestions (Optional)",
         notePlaceholder: "e.g. Too long for my name, spacing ideas, etc.",
         summaryLabel: "Your Current Selection:",
@@ -775,7 +775,7 @@
         unitsShort: "units",
         visualChars: (n) => `${n} visual character${n === 1 ? "" : "s"} (nickname only)`,
         tooLong: "TOO LONG",
-        exceededMsg: (n) => `Exceeds limit by ${n} unit${n === 1 ? "" : "s"}!`,
+        exceededMsg: (n) => `Exceeds 40-unit hard cap by ${n} unit${n === 1 ? "" : "s"}!`,
         copy: "Copy",
         copied: "Copied!",
         submit: "Submit Vote ୨୧",
@@ -789,19 +789,19 @@
         modalThanks: "Thank you so much for participating in EternalBloom's guild symbol poll! ♡",
         modalOk: "OK ୨୧",
         labels: [
-          "Sparkle Butterfly (ઇଓ˖)",
-          "Plain Butterfly (ઇଓ)",
-          "Script EB + Dot (・𝓔𝓑)",
-          "Tiny eb Dots (˙ᵋᵝ˙)",
-          "Superscript eb + Ornament (ᵉᵇ᭡)",
-          "Superscript eb + Star (ᵉᵇ⋆)",
-          "Sparkle eb + Swirl (๋ᵉᵇ ๋𝆺𝅥)"
+          "Lace Butterfly (ིྀིઇଓ + space)",
+          "Script EB + Dot (・𝓔𝓑 • no space)",
+          "Tiny eb Dots (˙ᵋᵝ˙ • no space)",
+          "Coquette Ribbon eb + Star (𐙚ᵉᵇ⋆ • no space)",
+          "Cute εв (𑣲εв + space)",
+          "Floral Heart Script 𝓮𝓫 (⋆°.❦⋆𝓮𝓫݁˖ + space)",
+          "Blossom Sparkle ᴇв (°.❀ ݁˖ᴇв + space)"
         ]
       },
       es: {
         badge: "ETERNALBLOOM • VOTACIÓN DEL GREMIO",
         title: "Guild Symbol Voting",
-        subtitle: "Escribe tu servidor y nombre para ver la vista previa y el contador del apodo (sin contar el servidor; muestra <b>/20</b>, hasta <b>40 unidades</b> con caracteres especiales/decorativos) antes de votar.",
+        subtitle: "Escribe tu servidor y nombre para ver la vista previa y el contador del apodo (sin contar el servidor; muestra <b>/20</b>, máximo absoluto <b>40 unidades</b> incluso con fuentes decorativas) antes de votar.",
         step1: "Ingresa tu Servidor y Nombre",
         serverLabel: "Servidor",
         nameLabel: "Nombre del Miembro",
@@ -810,7 +810,7 @@
         posFront: "Símbolo Adelante",
         posBack: "Símbolo Atrás",
         step3: "Elige tu Símbolo Favorito",
-        hint: "💡 <b>Consejo:</b> El contador del juego muestra <b>/20</b>, pero con caracteres especiales o fuentes decorativas puede subir hasta <b>40 unidades</b> (ASCII normal = 1, no-ASCII/superíndice = 2, cursiva matemática = 4). El prefijo del servidor (ej. <code>s109.</code>) no cuenta. ¡Usa <b>Copiar</b> para copiar solo el apodo y probar en el juego!",
+        hint: "💡 <b>Consejo:</b> El contador del juego muestra <b>/20</b> (según pulsaciones de borrar / unidades de código), y aunque uses fuentes decorativas el límite máximo absoluto es <b>40 unidades</b> (ASCII normal = 1, no-ASCII/superíndice = 2, cursiva matemática = 4). El prefijo del servidor (ej. <code>s109.</code>) no cuenta. ¡Usa <b>Copiar</b> para probar en el juego!",
         step4: "Notas / Sugerencias (Opcional)",
         notePlaceholder: "Ej. Muy largo para mi nombre, sugerencia de espacio...",
         summaryLabel: "Tu Selección Actual:",
@@ -818,7 +818,7 @@
         unitsShort: "unid.",
         visualChars: (n) => `${n} caracter${n === 1 ? "" : "es"} visual${n === 1 ? "" : "es"} (solo apodo)`,
         tooLong: "MUY LARGO",
-        exceededMsg: (n) => `¡Excede el límite por ${n} unidad${n === 1 ? "" : "es"}!`,
+        exceededMsg: (n) => `¡Excede el límite máximo de 40 por ${n} unidad${n === 1 ? "" : "es"}!`,
         copy: "Copiar",
         copied: "¡Copiado!",
         submit: "Enviar Voto ୨୧",
@@ -832,19 +832,19 @@
         modalThanks: "¡Muchas gracias por participar en la votación de símbolos de EternalBloom! ♡",
         modalOk: "Listo ୨୧",
         labels: [
-          "Mariposa Brillante (ઇଓ˖)",
-          "Mariposa Simple (ઇଓ)",
-          "EB Cursiva + Punto (・𝓔𝓑)",
-          "Mini eb con Puntos (˙ᵋᵝ˙)",
-          "Superíndice eb + Ornamento (ᵉᵇ᭡)",
-          "Superíndice eb + Estrella (ᵉᵇ⋆)",
-          "Brillo eb + Espiral (๋ᵉᵇ ๋𝆺𝅥)"
+          "Mariposa Encaje (ིྀིઇଓ + espacio)",
+          "EB Cursiva + Punto (・𝓔𝓑 • sin espacio)",
+          "Mini eb con Puntos (˙ᵋᵝ˙ • sin espacio)",
+          "Lazo Coquette eb + Estrella (𐙚ᵉᵇ⋆ • sin espacio)",
+          "Lindo εв (𑣲εв + espacio)",
+          "Corazón Floral Cursivo 𝓮𝓫 (⋆°.❦⋆𝓮𝓫݁˖ + espacio)",
+          "Flor Brillante ᴇв (°.❀ ݁˖ᴇв + espacio)"
         ]
       },
       ja: {
         badge: "ETERNALBLOOM • ギルド名シンボル投票",
         title: "Guild Symbol Voting",
-        subtitle: "サーバーとプレイヤー名を入力すると、プレビューとニックネーム文字数推定値（サーバー表記は対象外・表示は <b>/20</b>、特殊・装飾文字使用時は最大 <b>40ユニット</b>）を確認できます。",
+        subtitle: "サーバーとプレイヤー名を入力すると、プレビューとニックネーム文字数推定値（サーバー表記は対象外・表示は <b>/20</b>、装飾フォント使用時でも上限は最大 <b>40ユニット</b>）を確認できます。",
         step1: "サーバーとプレイヤー名を入力",
         serverLabel: "サーバー",
         nameLabel: "プレイヤー名",
@@ -853,7 +853,7 @@
         posFront: "名前の前",
         posBack: "名前の後ろ",
         step3: "好きなシンボルを選択",
-        hint: "💡 <b>ヒント:</b> ゲーム内の表示は <b>/20</b> ですが、特殊文字や装飾フォントを使うと最大 <b>40ユニット</b> まで上がります（通常ASCII=1、非ASCII/上付き=2、装飾筆記体=4）。<code>s109.</code> などのサーバー表記は含まれません。<b>コピー</b>でニックネーム部分だけコピーしてゲーム内で試してください！",
+        hint: "💡 <b>ヒント:</b> ゲーム内の表示は <b>/20</b>（バックスペース回数／コード単位）で、装飾フォントを使っても上限は最大 <b>40ユニット</b> までです（通常ASCII=1、非ASCII/上付き=2、装飾筆記体=4）。<code>s109.</code> などのサーバー表記は含まれません。<b>コピー</b>でニックネーム部分だけコピーしてゲーム内で試してください！",
         step4: "メモ・提案（任意）",
         notePlaceholder: "例：名前が長くて文字数オーバーする、スペースの提案など",
         summaryLabel: "現在の選択プレビュー:",
@@ -861,7 +861,7 @@
         unitsShort: "ユニット",
         visualChars: (n) => `表示文字数 ${n} 文字（ニックネームのみ）`,
         tooLong: "上限オーバー",
-        exceededMsg: (n) => `上限を ${n} ユニット超過しています！`,
+        exceededMsg: (n) => `最大上限40を ${n} ユニット超過しています！`,
         copy: "コピー",
         copied: "コピー完了",
         submit: "投票を送信 ୨୧",
@@ -875,19 +875,19 @@
         modalThanks: "EternalBloomのギルドシンボル投票にご参加いただきありがとうございます！♡",
         modalOk: "OK ୨୧",
         labels: [
-          "キラキラ蝶々 (ઇଓ˖)",
-          "シンプル蝶々 (ઇଓ)",
-          "筆記体 EB + ドット (・𝓔𝓑)",
-          "ミニ eb ドット (˙ᵋᵝ˙)",
-          "上付き eb + 装飾 (ᵉᵇ᭡)",
-          "上付き eb + スター (ᵉᵇ⋆)",
-          "キラキラ eb + スワール (๋ᵉᵇ ๋𝆺𝅥)"
+          "レース蝶々 (ིྀིઇଓ + スペース)",
+          "筆記体 EB + ドット (・𝓔𝓑 • スペースなし)",
+          "ミニ eb ドット (˙ᵋᵝ˙ • スペースなし)",
+          "リボン eb + スター (𐙚ᵉᵇ⋆ • スペースなし)",
+          "キュート εв (𑣲εв + スペース)",
+          "フローラルハート筆記体 𝓮𝓫 (⋆°.❦⋆𝓮𝓫݁˖ + スペース)",
+          "フラワーキラキラ ᴇв (°.❀ ݁˖ᴇв + スペース)"
         ]
       },
       fr: {
         badge: "ETERNALBLOOM • VOTE DU TAG DE GUILDE",
         title: "Guild Symbol Voting",
-        subtitle: "Entrez votre serveur et pseudo pour prévisualiser l'affichage et le compteur du pseudo (hors serveur ; affiche <b>/20</b>, jusqu'à <b>40 unités</b> avec caractères spéciaux/décoratifs) avant de voter.",
+        subtitle: "Entrez votre serveur et pseudo pour prévisualiser l'affichage et le compteur du pseudo (hors serveur ; affiche <b>/20</b>, plafond absolu à <b>40 unités</b> même avec polices décoratives) avant de voter.",
         step1: "Entrez votre Serveur et Pseudo",
         serverLabel: "Serveur",
         nameLabel: "Nom du Membre",
@@ -896,7 +896,7 @@
         posFront: "Symbole Devant",
         posBack: "Symbole Derrière",
         step3: "Choisissez votre Symbole Préféré",
-        hint: "💡 <b>Astuce :</b> Le compteur en jeu affiche <b>/20</b>, mais l'usage de caractères spéciaux ou polices décoratives peut monter jusqu'à <b>40 unités</b> (ASCII = 1, non-ASCII/exposant = 2, police math/script = 4). Le préfixe serveur (ex. <code>s109.</code>) n'est pas compté. Cliquez sur <b>Copier</b> pour copier uniquement le pseudo et tester en jeu !",
+        hint: "💡 <b>Astuce :</b> Le compteur en jeu affiche <b>/20</b> (compté au nombre d'effacements / unités de code), et même avec des polices décoratives le plafond absolu est de <b>40 unités</b> (ASCII = 1, non-ASCII/exposant = 2, police math/script = 4). Le préfixe serveur (ex. <code>s109.</code>) n'est pas compté. Cliquez sur <b>Copier</b> pour tester en jeu !",
         step4: "Notes / Suggestions (Optionnel)",
         notePlaceholder: "Ex. Trop long pour mon pseudo, idée d'espace...",
         summaryLabel: "Votre Sélection Actuelle :",
@@ -904,7 +904,7 @@
         unitsShort: "unités",
         visualChars: (n) => `${n} caractère${n === 1 ? "" : "s"} visuel${n === 1 ? "" : "s"} (pseudo seul)`,
         tooLong: "TROP LONG",
-        exceededMsg: (n) => `Dépasse la limite de ${n} unité${n === 1 ? "" : "s"} !`,
+        exceededMsg: (n) => `Dépasse le plafond de 40 de ${n} unité${n === 1 ? "" : "s"} !`,
         copy: "Copier",
         copied: "Copié !",
         submit: "Envoyer le Vote ୨୧",
@@ -918,19 +918,19 @@
         modalThanks: "Merci beaucoup d'avoir participé au sondage d'EternalBloom ! ♡",
         modalOk: "OK ୨୧",
         labels: [
-          "Papillon Étincelant (ઇଓ˖)",
-          "Papillon Simple (ઇଓ)",
-          "EB Cursif + Point (・𝓔𝓑)",
-          "Mini eb Points (˙ᵋᵝ˙)",
-          "Exposant eb + Ornement (ᵉᵇ᭡)",
-          "Exposant eb + Étoile (ᵉᵇ⋆)",
-          "Étincelle eb + Volute (๋ᵉᵇ ๋𝆺𝅥)"
+          "Papillon Dentelle (ིྀིઇଓ + espace)",
+          "EB Cursif + Point (・𝓔𝓑 • sans espace)",
+          "Mini eb Points (˙ᵋᵝ˙ • sans espace)",
+          "Ruban Coquette eb + Étoile (𐙚ᵉᵇ⋆ • sans espace)",
+          "Mignon εв (𑣲εв + espace)",
+          "Cœur Floral Cursif 𝓮𝓫 (⋆°.❦⋆𝓮𝓫݁˖ + espace)",
+          "Fleur Étincelante ᴇв (°.❀ ݁˖ᴇв + espace)"
         ]
       },
       id: {
         badge: "ETERNALBLOOM • GUILD DISPLAY NAME POLL",
         title: "Guild Symbol Voting",
-        subtitle: "Ketik server & nama kamu untuk melihat <i>live preview</i> dan hitungan nickname (awalan server tidak dihitung; counter tampil <b>/20</b>, bisa sampai <b>40 unit</b> jika pakai karakter khusus/fancy) sebelum voting.",
+        subtitle: "Ketik server & nama kamu untuk melihat <i>live preview</i> dan hitungan nickname (awalan server tidak dihitung; counter tampil <b>/20</b>, mentok maksimal <b>40 unit</b> meskipun pakai fancy font) sebelum voting.",
         step1: "Masukkan Server & Nama Kamu",
         serverLabel: "Server",
         nameLabel: "Nama Member",
@@ -939,7 +939,7 @@
         posFront: "Simbol di Depan",
         posBack: "Simbol di Belakang",
         step3: "Pilih Kandidat Simbol",
-        hint: "💡 <b>Tips:</b> Counter di game bertuliskan <b>/20</b>, tapi jika memakai karakter khusus/fancy hitungannya bisa sampai <b>40 unit</b> (ASCII standar = 1 unit, non-ASCII/superscript = 2 unit, huruf fancy math script = 4 unit). Awalan server (mis. <code>s109.</code>) tidak dihitung. Klik <b>Copy</b> untuk menyalin nickname-nya saja dan tes langsung di game!",
+        hint: "💡 <b>Tips:</b> Counter di game bertuliskan <b>/20</b> (dihitung dari jumlah pencet hapus / code unit), dan meskipun pakai fancy font batas mentoknya tetap <b>40 unit</b> (ASCII standar = 1 unit, non-ASCII/superscript = 2 unit, huruf fancy math script = 4 unit). Awalan server (mis. <code>s109.</code>) tidak dihitung. Klik <b>Copy</b> untuk menyalin nickname-nya saja dan tes langsung di game!",
         step4: "Catatan / Usulan Tambahan (Opsional)",
         notePlaceholder: "Misal: karakter kepanjangan di game, atau usulan spasi...",
         summaryLabel: "Pilihan Kamu Saat Ini:",
@@ -947,7 +947,7 @@
         unitsShort: "units",
         visualChars: (n) => `${n} karakter visual (nickname saja)`,
         tooLong: "KEPANJANGAN",
-        exceededMsg: (n) => `Melebihi batas ${n} unit!`,
+        exceededMsg: (n) => `Melebihi batas mentok 40 sebanyak ${n} unit!`,
         copy: "Copy",
         copied: "Copied!",
         submit: "Kirim Vote Sekarang ୨୧",
@@ -961,30 +961,30 @@
         modalThanks: "Terima kasih banyak atas partisipasinya di voting simbol guild EternalBloom! ♡",
         modalOk: "Oke ୨୧",
         labels: [
-          "Kupu-kupu Sparkle (ઇଓ˖)",
-          "Kupu-kupu Polos (ઇଓ)",
-          "Script EB + Dot (・𝓔𝓑)",
-          "Tiny eb Dots (˙ᵋᵝ˙)",
-          "Superscript eb + Ornament (ᵉᵇ᭡)",
-          "Superscript eb + Star (ᵉᵇ⋆)",
-          "Sparkle eb + Swirl (๋ᵉᵇ ๋𝆺𝅥)"
+          "Kupu-kupu Lace (ིྀིઇଓ + spasi)",
+          "Script EB + Dot (・𝓔𝓑 • tanpa spasi)",
+          "Tiny eb Dots (˙ᵋᵝ˙ • tanpa spasi)",
+          "Pita Coquette eb + Star (𐙚ᵉᵇ⋆ • tanpa spasi)",
+          "Cute εв (𑣲εв + spasi)",
+          "Floral Heart Script 𝓮𝓫 (⋆°.❦⋆𝓮𝓫݁˖ + spasi)",
+          "Blossom Sparkle ᴇв (°.❀ ݁˖ᴇв + spasi)"
         ]
       }
     };
 
     const CANDIDATES = [
-      { id: "Option 1: ઇଓ˖", front: "ઇଓ˖", back: "˖ઇଓ" },
-      { id: "Option 2: ઇଓ", front: "ઇଓ", back: "ઇଓ" },
-      { id: "Option 3: ・𝓔𝓑", front: "𝓔𝓑・", back: " ・𝓔𝓑" },
-      { id: "Option 4: ˙ᵋᵝ˙", front: "˙ᵋᵝ˙", back: " ˙ᵋᵝ˙" },
-      { id: "Option 5: ᵉᵇ᭡", front: "ᵉᵇ᭡", back: "ᵉᵇ᭡" },
-      { id: "Option 6: ᵉᵇ⋆", front: "ᵉᵇ⋆", back: "ᵉᵇ⋆" },
-      { id: "Option 7: ๋ᵉᵇ ๋𝆺𝅥", front: "๋ᵉᵇ ๋𝆺𝅥", back: " ๋ᵉᵇ ๋𝆺𝅥" }
+      { id: "Option 1: ིྀིઇଓ", front: "ིྀིઇଓ ", back: " ིྀིઇଓ" },
+      { id: "Option 2: ・𝓔𝓑", front: "𝓔𝓑・", back: "・𝓔𝓑" },
+      { id: "Option 3: ˙ᵋᵝ˙", front: "˙ᵋᵝ˙", back: "˙ᵋᵝ˙" },
+      { id: "Option 4: 𐙚ᵉᵇ⋆", front: "𐙚ᵉᵇ⋆", back: "⋆𐙚ᵉᵇ" },
+      { id: "Option 5: 𑣲εв", front: "𑣲εв ", back: " 𑣲εв" },
+      { id: "Option 6: ⋆°.❦⋆𝓮𝓫݁˖", front: "⋆°.❦⋆𝓮𝓫݁˖ ", back: " ⋆°.❦⋆𝓮𝓫݁˖" },
+      { id: "Option 7: °.❀ ݁˖ᴇв", front: "°.❀ ݁˖ᴇв ", back: " °.❀ ݁˖ᴇв" }
     ];
 
     let currentLang = "en";
     let selectedPosition = "Front";
-    let selectedIndex = 4;
+    let selectedIndex = 3;
 
     const serverInput = document.getElementById("serverInput");
     const nameInput = document.getElementById("nameInput");
