@@ -40,7 +40,7 @@
 
     .container {
       width: 100%;
-      max-width: 480px;
+      max-width: 460px;
       background: var(--card-bg);
       border-radius: 24px;
       padding: 28px 24px;
@@ -157,26 +157,9 @@
       color: var(--text-main);
     }
 
-    .input-row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .server-input {
-      width: 96px;
-      padding: 12px 12px;
-      border: 1.5px solid var(--border-soft);
-      border-radius: 14px;
-      font-size: 14px;
-      outline: none;
-      background: #fafafa;
-      color: var(--text-main);
-      transition: 0.2s;
-    }
-
     .name-input {
-      flex: 1;
-      padding: 12px 14px;
+      width: 100%;
+      padding: 13px 15px;
       border: 1.5px solid var(--border-soft);
       border-radius: 14px;
       font-size: 15px;
@@ -184,7 +167,6 @@
       transition: 0.2s;
     }
 
-    .server-input:focus,
     .name-input:focus {
       border-color: var(--pink-primary);
       background: #fff;
@@ -195,6 +177,7 @@
       font-size: 12px;
       color: var(--text-muted);
       margin-top: 6px;
+      line-height: 1.45;
     }
 
     .preview-card {
@@ -236,21 +219,21 @@
       background: #ffffff;
       border: 1px solid var(--border-soft);
       border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 18px;
+      padding: 14px;
+      font-size: 19px;
       font-weight: 700;
       text-align: center;
       color: var(--text-main);
       word-break: break-all;
-      min-height: 48px;
+      min-height: 52px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .server-preview-sub {
+    .space-tip {
       text-align: center;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
       margin-top: 8px;
     }
@@ -448,11 +431,11 @@
         <div class="modal-highlight">
           The winning symbol is <strong>ིྀིઇଓ</strong> (<strong>33.3%</strong> of total votes) in the <strong>Back</strong> position.<br />
           Display name format:<br />
-          <code>s109.Puspapika ིྀིઇଓ</code>
+          <code>Puspapika ིྀིઇଓ</code>
         </div>
         <p>This is completely <strong>optional and not mandatory</strong>! Feel free to add it to your display name starting now (no rush if your free rename is still on cooldown).</p>
         <p style="font-size: 12.5px; color: #7a6e72;">
-          <em>Note: Since the symbol + space takes <strong>11 characters</strong> and the in-game limit is <strong>20 characters</strong>, up to <strong>9 characters</strong> remain for your name.</em>
+          <em>Note: In-game, the symbol counts as <strong>10 characters</strong> + <strong>1 space</strong> = <strong>11 characters</strong> out of the <strong>20-character</strong> limit, leaving up to <strong>9 characters</strong> for your name.</em>
         </p>
       </div>
       <div class="modal-actions">
@@ -471,7 +454,7 @@
 
     <h1>୨୧ EternalBloom Name Maker</h1>
     <p class="subtitle">
-      Enter your in-game name below to automatically attach the winning guild symbol (<strong>Back</strong> position with 1 space) and check the 20-character limit.
+      Enter your display name below to automatically attach the winning guild symbol (<strong>Back</strong> position with 1 space) and check the 20-character in-game limit.
     </p>
 
     <div class="winner-banner">
@@ -483,26 +466,16 @@
     </div>
 
     <div class="form-group">
-      <label for="memberName">Your Server (Optional) & In-Game Name</label>
-      <div class="input-row">
-        <input
-          type="text"
-          id="serverInput"
-          class="server-input"
-          placeholder="s109"
-          maxlength="8"
-          oninput="updatePreview()"
-        />
-        <input
-          type="text"
-          id="memberName"
-          class="name-input"
-          placeholder="Type your name (max 9 chars)"
-          oninput="updatePreview()"
-        />
-      </div>
+      <label for="memberName">Your Display Name</label>
+      <input
+        type="text"
+        id="memberName"
+        class="name-input"
+        placeholder="Type your display name (max 9 chars)"
+        oninput="updatePreview()"
+      />
       <p class="helper-note">
-        Symbol + space = <strong>11 chars</strong> • Remaining for name = <strong>9 chars</strong> (20 chars max).
+        In-game count: symbol = <strong>10 chars</strong> + space = <strong>1 char</strong> (<strong>11 chars</strong> total) • Max name = <strong>9 chars</strong> (20 chars limit).
       </p>
     </div>
 
@@ -512,15 +485,15 @@
         <span id="charCounter" class="char-badge char-ok">11 / 20 chars</span>
       </div>
       <div id="finalPreview" class="preview-box">YourName ིྀིઇଓ</div>
-      <div id="serverPreviewSub" class="server-preview-sub">
-        In-game look with server: <strong>s109.YourName ིྀིઇଓ</strong>
+      <div class="space-tip">
+        1 space is automatically included between your name and the symbol (visual spacing may look tight due to the leading mark).
       </div>
     </div>
 
     <div id="warningBox" class="warning-box">
       ⚠️ Your display name is <strong id="overCount">0</strong> character(s) over the <strong>20-character</strong> in-game limit! Shorten your name to <strong>9 characters</strong> or use the quick trim button below:
       <br />
-      <button type="button" class="trim-btn" onclick="trimToNine()">✂️ Trim Name to 9 Characters</button>
+      <button type="button" class="trim-btn" onclick="trimToMax()">✂️ Trim Name to 9 Characters</button>
     </div>
 
     <button type="button" class="btn-primary" onclick="copyFullName()">
@@ -531,9 +504,24 @@
 
   <script>
     const WINNING_SYMBOL = 'ིྀིઇଓ';
-    const SUFFIX = ' ' + WINNING_SYMBOL; // 1 space + 10 chars = 11 chars
+    const SPACE = ' ';
+    const SUFFIX = SPACE + WINNING_SYMBOL;
+
+    // In-game character weights
+    const INGAME_SYMBOL_CHARS = 10;
+    const INGAME_SPACE_CHARS = 1;
+    const INGAME_SUFFIX_CHARS = INGAME_SYMBOL_CHARS + INGAME_SPACE_CHARS; // 11
     const MAX_CHARS = 20;
-    const MAX_NAME_CHARS = MAX_CHARS - SUFFIX.length; // 9 chars
+    const MAX_NAME_CHARS = MAX_CHARS - INGAME_SUFFIX_CHARS; // 9
+
+    function getInGameNameLength(name) {
+      // Count visible characters/graphemes cleanly
+      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+        const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+        return [...segmenter.segment(name)].length;
+      }
+      return [...name].length;
+    }
 
     function openModal() {
       document.getElementById('announcementModal').classList.remove('hidden');
@@ -543,7 +531,6 @@
       document.getElementById('announcementModal').classList.add('hidden');
     }
 
-    // Close modal if user clicks on the dark backdrop outside the window
     document.getElementById('announcementModal').addEventListener('click', function (e) {
       if (e.target === this) {
         closeModal();
@@ -551,19 +538,14 @@
     });
 
     function updatePreview() {
-      const rawServer = document.getElementById('serverInput').value.trim();
       const rawName = document.getElementById('memberName').value.trim();
       const displayName = rawName || 'YourName';
       const combined = displayName + SUFFIX;
 
-      // Count actual string length (in-game 20-char counter)
-      const totalLen = rawName ? combined.length : SUFFIX.length;
+      const nameChars = rawName ? getInGameNameLength(rawName) : 0;
+      const totalInGameChars = INGAME_SUFFIX_CHARS + nameChars;
 
       document.getElementById('finalPreview').textContent = combined;
-
-      const serverPrefix = rawServer ? (rawServer.endsWith('.') ? rawServer : rawServer + '.') : 's109.';
-      document.getElementById('serverPreviewSub').innerHTML =
-        `In-game look with server: <strong>${escapeHtml(serverPrefix + combined)}</strong>`;
 
       const counterEl = document.getElementById('charCounter');
       const warningBox = document.getElementById('warningBox');
@@ -572,37 +554,46 @@
         counterEl.textContent = `11 / 20 chars (9 left)`;
         counterEl.className = 'char-badge char-ok';
         warningBox.classList.remove('visible');
-      } else if (totalLen <= MAX_CHARS) {
-        const left = MAX_CHARS - totalLen;
-        counterEl.textContent = `${totalLen} / 20 chars (${left} left)`;
+      } else if (totalInGameChars <= MAX_CHARS) {
+        const left = MAX_CHARS - totalInGameChars;
+        counterEl.textContent = `${totalInGameChars} / 20 chars (${left} left)`;
         counterEl.className = 'char-badge char-ok';
         warningBox.classList.remove('visible');
       } else {
-        const over = totalLen - MAX_CHARS;
-        counterEl.textContent = `${totalLen} / 20 chars (+${over} over!)`;
+        const over = totalInGameChars - MAX_CHARS;
+        counterEl.textContent = `${totalInGameChars} / 20 chars (+${over} over!)`;
         counterEl.className = 'char-badge char-over';
         document.getElementById('overCount').textContent = over;
         warningBox.classList.add('visible');
       }
     }
 
-    function trimToNine() {
+    function trimToMax() {
       const nameInput = document.getElementById('memberName');
-      const trimmed = nameInput.value.trim().slice(0, MAX_NAME_CHARS).trim();
+      const raw = nameInput.value.trim();
+      let chars;
+      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+        const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+        chars = [...segmenter.segment(raw)].map(s => s.segment);
+      } else {
+        chars = [...raw];
+      }
+      const trimmed = chars.slice(0, MAX_NAME_CHARS).join('').trim();
       nameInput.value = trimmed;
       updatePreview();
-      showToast('✂️ Trimmed to ' + trimmed.length + ' characters (20/20 total)!');
+      showToast('✂️ Trimmed to ' + getInGameNameLength(trimmed) + ' chars (20/20 total)!');
     }
 
     function copyFullName() {
       const rawName = document.getElementById('memberName').value.trim();
       if (!rawName) {
-        showToast('⚠️ Please type your name first (or use "Copy ིྀིઇଓ").');
+        showToast('⚠️ Please type your display name first (or use "Copy ིྀིઇଓ").');
         document.getElementById('memberName').focus();
         return;
       }
       const combined = rawName + SUFFIX;
-      copyText(combined, `✅ Copied "${combined}" (${combined.length}/20 chars)!`);
+      const totalInGameChars = INGAME_SUFFIX_CHARS + getInGameNameLength(rawName);
+      copyText(combined, `✅ Copied "${combined}" (${totalInGameChars}/20 in-game chars)!`);
     }
 
     function copySymbolOnly() {
@@ -641,15 +632,6 @@
       }, 3500);
     }
 
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"');
-    }
-
-    // Initialize state on load
     updatePreview();
   </script>
 </body>
