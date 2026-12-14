@@ -3,227 +3,246 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EternalBloom — Guild Display Name Generator</title>
+  <title>ིྀིઇଓ EternalBloom — Guild Display Name Generator</title>
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #fdf2f6 0%, #f3f9f4 100%);
-      --card-bg: #ffffff;
+      --bg-pattern: radial-gradient(#f2d7e1 1.5px, transparent 1.5px),
+                    radial-gradient(#d7eadc 1.5px, #fdf4f7 1.5px);
+      --card-bg: #fffdfd;
       --pink-primary: #e88ca5;
-      --pink-dark: #d46a87;
+      --pink-dark: #c95d7b;
       --pink-soft: #fce8ef;
       --green-primary: #6fa37b;
-      --green-dark: #4f825b;
+      --green-dark: #477853;
       --green-soft: #eaf5ed;
-      --text-main: #3d3538;
-      --text-muted: #7a6e72;
-      --border-soft: #f0dce3;
-      --danger: #d9534f;
-      --danger-soft: #fdecea;
+      --ink: #382e32;
+      --muted: #76686d;
+      --pixel-border: #382e32;
+      --danger: #c93b3b;
+      --danger-soft: #fde8e8;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     body {
       min-height: 100vh;
-      background: var(--bg-gradient);
-      color: var(--text-main);
+      background-color: #fdf4f7;
+      background-image: var(--bg-pattern);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      color: var(--ink);
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 20px;
+      font-family: 'Courier New', Courier, monospace;
     }
 
-    .container {
+    .pixel-panel {
       width: 100%;
       max-width: 460px;
       background: var(--card-bg);
-      border-radius: 24px;
-      padding: 28px 24px;
-      box-shadow: 0 12px 32px rgba(212, 106, 135, 0.12);
-      border: 1px solid var(--border-soft);
+      border: 3px solid var(--pixel-border);
+      border-radius: 0px;
+      box-shadow: 6px 6px 0px var(--pink-primary), 9px 9px 0px var(--pixel-border);
+      padding: 24px 20px;
       position: relative;
     }
 
-    .top-badge-row {
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
       gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .pixel-badge {
+      display: inline-block;
       background: var(--pink-soft);
       color: var(--pink-dark);
-      font-size: 12px;
+      border: 2px solid var(--pixel-border);
+      box-shadow: 2px 2px 0px var(--pixel-border);
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
+      padding: 5px 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
-    .reopen-btn {
+    .pixel-btn-sm {
       background: var(--green-soft);
       color: var(--green-dark);
-      border: 1px solid #cce3d2;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
+      border: 2px solid var(--pixel-border);
+      box-shadow: 2px 2px 0px var(--pixel-border);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
       cursor: pointer;
-      transition: 0.2s;
+      text-transform: uppercase;
     }
 
-    .reopen-btn:hover {
-      background: #dcf0e1;
+    .pixel-btn-sm:hover {
+      background: #d8efe0;
+    }
+
+    .pixel-btn-sm:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
     }
 
     h1 {
-      font-size: 22px;
-      color: var(--text-main);
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      font-size: 19px;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-bottom: 8px;
+      word-break: break-word;
     }
 
     .subtitle {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       font-size: 13.5px;
-      color: var(--text-muted);
-      margin-bottom: 20px;
+      color: var(--muted);
       line-height: 1.5;
+      margin-bottom: 18px;
     }
 
-    .winner-banner {
-      background: linear-gradient(135deg, var(--pink-soft), var(--green-soft));
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 20px;
+    .winner-box {
+      background: linear-gradient(90deg, var(--pink-soft) 0%, var(--green-soft) 100%);
+      border: 2px solid var(--pixel-border);
+      box-shadow: 3px 3px 0px var(--pixel-border);
+      padding: 12px 14px;
+      margin-bottom: 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .winner-info small {
+    .winner-meta small {
       display: block;
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
       color: var(--green-dark);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
-    .winner-info strong {
-      font-size: 17px;
-      color: var(--text-main);
+    .winner-meta strong {
+      font-size: 16px;
+      color: var(--ink);
     }
 
-    .copy-symbol-mini {
+    .copy-mini-btn {
       background: #ffffff;
-      border: 1px solid var(--pink-primary);
       color: var(--pink-dark);
-      font-size: 12.5px;
+      border: 2px solid var(--pixel-border);
+      box-shadow: 2px 2px 0px var(--pixel-border);
+      font-family: inherit;
+      font-size: 12px;
       font-weight: 700;
-      padding: 8px 12px;
-      border-radius: 12px;
+      padding: 7px 10px;
       cursor: pointer;
       white-space: nowrap;
-      transition: 0.2s;
     }
 
-    .copy-symbol-mini:hover {
+    .copy-mini-btn:hover {
       background: var(--pink-soft);
     }
 
-    .form-group {
+    .copy-mini-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    .field-group {
       margin-bottom: 16px;
     }
 
     label {
       display: block;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       margin-bottom: 6px;
-      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
-    .name-input {
+    .pixel-input {
       width: 100%;
-      padding: 13px 15px;
-      border: 1.5px solid var(--border-soft);
-      border-radius: 14px;
+      padding: 12px 14px;
+      border: 2px solid var(--pixel-border);
+      box-shadow: inset 2px 2px 0px rgba(56, 46, 50, 0.08);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       font-size: 15px;
       outline: none;
-      transition: 0.2s;
     }
 
-    .name-input:focus {
-      border-color: var(--pink-primary);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(232, 140, 165, 0.15);
+    .pixel-input:focus {
+      border-color: var(--pink-dark);
+      box-shadow: 3px 3px 0px var(--pink-primary);
     }
 
-    .helper-note {
+    .helper-text {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       font-size: 12px;
-      color: var(--text-muted);
+      color: var(--muted);
       margin-top: 6px;
       line-height: 1.45;
     }
 
-    .preview-card {
-      background: #fcf9fa;
-      border: 1.5px dashed var(--pink-primary);
-      border-radius: 16px;
-      padding: 16px;
+    .preview-panel {
+      background: #faf5f7;
+      border: 2px dashed var(--pixel-border);
+      padding: 14px;
       margin-bottom: 16px;
     }
 
-    .preview-header {
+    .preview-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 10px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      color: var(--text-muted);
+      text-transform: uppercase;
     }
 
-    .char-badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
+    .counter-pill {
+      padding: 3px 8px;
+      border: 2px solid var(--pixel-border);
+      font-size: 11px;
       font-weight: 700;
     }
 
-    .char-ok {
+    .counter-ok {
       background: var(--green-soft);
       color: var(--green-dark);
     }
 
-    .char-over {
+    .counter-over {
       background: var(--danger-soft);
       color: var(--danger);
     }
 
-    .preview-box {
+    .preview-screen {
       background: #ffffff;
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 14px;
+      border: 2px solid var(--pixel-border);
+      padding: 14px 12px;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       font-size: 19px;
       font-weight: 700;
       text-align: center;
-      color: var(--text-main);
+      color: var(--ink);
       word-break: break-all;
       min-height: 52px;
       display: flex;
@@ -231,275 +250,289 @@
       justify-content: center;
     }
 
-    .space-tip {
-      text-align: center;
+    .space-note {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       font-size: 11.5px;
-      color: var(--text-muted);
+      color: var(--muted);
+      text-align: center;
       margin-top: 8px;
+      line-height: 1.4;
     }
 
-    .warning-box {
+    .alert-panel {
       display: none;
       background: var(--danger-soft);
-      border: 1px solid #f5c6cb;
-      color: #9e2a27;
-      border-radius: 14px;
-      padding: 12px 14px;
+      border: 2px solid var(--pixel-border);
+      box-shadow: 3px 3px 0px var(--pixel-border);
+      color: #8f1d1d;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       font-size: 12.5px;
       line-height: 1.45;
+      padding: 12px;
       margin-bottom: 16px;
     }
 
-    .warning-box.visible {
+    .alert-panel.visible {
       display: block;
     }
 
-    .trim-btn {
+    .trim-action {
       margin-top: 8px;
       background: #ffffff;
-      border: 1px solid #d9534f;
-      color: #b52b27;
-      font-size: 12px;
+      color: #8f1d1d;
+      border: 2px solid var(--pixel-border);
+      box-shadow: 2px 2px 0px var(--pixel-border);
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 10px;
+      padding: 6px 10px;
       cursor: pointer;
     }
 
-    .trim-btn:hover {
-      background: #fff5f5;
+    .trim-action:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
     }
 
-    .btn-primary {
+    .pixel-btn-main {
       width: 100%;
-      background: linear-gradient(135deg, var(--pink-primary), var(--pink-dark));
-      color: #ffffff;
-      border: none;
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 15px;
+      background: var(--pink-primary);
+      color: var(--ink);
+      border: 2px solid var(--pixel-border);
+      box-shadow: 4px 4px 0px var(--pixel-border);
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 14px;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 13px 16px;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(212, 106, 135, 0.25);
-      transition: 0.2s;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(212, 106, 135, 0.32);
+    .pixel-btn-main:hover {
+      background: #f09bb2;
     }
 
-    .toast {
+    .pixel-btn-main:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--pixel-border);
+    }
+
+    .toast-line {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       text-align: center;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       color: var(--green-dark);
       margin-top: 10px;
       min-height: 20px;
     }
 
-    /* MODAL OVERLAY */
-    .modal-backdrop {
+    /* PIXEL POP-UP MODAL */
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(34, 26, 29, 0.68);
-      backdrop-filter: blur(4px);
+      background: rgba(25, 18, 22, 0.72);
+      backdrop-filter: blur(3px);
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px;
-      z-index: 999;
+      padding: 18px;
+      z-index: 1000;
       opacity: 1;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.2s ease;
     }
 
-    .modal-backdrop.hidden {
+    .modal-overlay.hidden {
       opacity: 0;
       pointer-events: none;
     }
 
-    .modal-window {
+    .modal-box {
       width: 100%;
-      max-width: 440px;
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 26px 22px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
-      border: 2px solid var(--pink-soft);
-      position: relative;
-      animation: popIn 0.28s ease;
+      max-width: 430px;
+      background: var(--card-bg);
+      border: 3px solid var(--pixel-border);
+      box-shadow: 6px 6px 0px var(--green-primary), 9px 9px 0px var(--pixel-border);
+      padding: 22px 20px;
     }
 
-    @keyframes popIn {
-      from {
-        transform: scale(0.93);
-        opacity: 0;
-      }
-      to {
-        transform: scale(1);
-        opacity: 1;
-      }
-    }
-
-    .modal-tag {
+    .modal-chip {
       display: inline-block;
       background: var(--green-soft);
       color: var(--green-dark);
-      font-size: 11.5px;
+      border: 2px solid var(--pixel-border);
+      font-size: 11px;
       font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
+      text-transform: uppercase;
+      padding: 4px 9px;
       margin-bottom: 10px;
     }
 
-    .modal-window h2 {
-      font-size: 20px;
-      color: var(--text-main);
-      margin-bottom: 12px;
-    }
-
-    .modal-body {
-      font-size: 13.8px;
-      line-height: 1.6;
-      color: var(--text-main);
-    }
-
-    .modal-body p {
+    .modal-box h2 {
+      font-size: 18px;
+      line-height: 1.35;
       margin-bottom: 10px;
+      word-break: break-word;
     }
 
-    .modal-highlight {
-      background: var(--pink-soft);
-      border-left: 4px solid var(--pink-dark);
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin: 12px 0;
+    .modal-copy {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
     }
 
-    .modal-highlight code {
+    .modal-copy p {
+      margin-bottom: 10px;
+    }
+
+    .result-card {
+      background: var(--pink-soft);
+      border: 2px solid var(--pixel-border);
+      padding: 10px 12px;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+
+    .result-card code {
       display: inline-block;
       background: #ffffff;
-      padding: 3px 8px;
-      border-radius: 6px;
+      border: 2px solid var(--pixel-border);
+      padding: 4px 8px;
+      margin-top: 6px;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       font-weight: 700;
       color: var(--pink-dark);
-      margin-top: 4px;
     }
 
-    .modal-actions {
+    .modal-btns {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 16px;
+      gap: 9px;
+      margin-top: 14px;
     }
 
-    .btn-modal-close {
+    .btn-green-pixel {
       width: 100%;
-      background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
-      color: #ffffff;
-      border: none;
-      border-radius: 14px;
-      padding: 13px;
-      font-size: 14.5px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 2px solid var(--pixel-border);
+      box-shadow: 3px 3px 0px var(--pixel-border);
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
       font-weight: 700;
+      text-transform: uppercase;
+      padding: 11px 12px;
       cursor: pointer;
     }
 
-    .btn-modal-copy {
+    .btn-green-pixel:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--pixel-border);
+    }
+
+    .btn-pink-pixel {
       width: 100%;
-      background: var(--pink-soft);
-      color: var(--pink-dark);
-      border: 1px solid var(--pink-primary);
-      border-radius: 14px;
-      padding: 11px;
-      font-size: 13.5px;
+      background: var(--pink-primary);
+      color: var(--ink);
+      border: 2px solid var(--pixel-border);
+      box-shadow: 3px 3px 0px var(--pixel-border);
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
       font-weight: 700;
+      text-transform: uppercase;
+      padding: 11px 12px;
       cursor: pointer;
+    }
+
+    .btn-pink-pixel:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--pixel-border);
     }
   </style>
 </head>
 <body>
 
-  <!-- POP-UP ANNOUNCEMENT MODAL -->
-  <div class="modal-backdrop" id="announcementModal">
-    <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <span class="modal-tag">✿ Voting Closed — Official Results</span>
-      <h2 id="modalTitle">EternalBloom Guild Symbol Poll</h2>
-      <div class="modal-body">
+  <!-- POP-UP ANNOUNCEMENT WINDOW -->
+  <div class="modal-overlay" id="announcementModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <span class="modal-chip">[ POLL CLOSED // RESULTS ]</span>
+      <h2 id="modalTitle">ིྀིઇଓ EternalBloom Guild Poll</h2>
+      <div class="modal-copy">
         <p>Thank you all for participating in our guild symbol poll! Here are the results from the vote:</p>
-        <div class="modal-highlight">
-          The winning symbol is <strong>ིྀིઇଓ</strong> (<strong>33.3%</strong> of total votes) in the <strong>Back</strong> position.<br />
+        <div class="result-card">
+          Winning symbol: <strong>ིྀིઇଓ</strong> (<strong>33.3%</strong> of total votes) in the <strong>Back</strong> position.<br />
           Display name format:<br />
           <code>Puspapika ིྀིઇଓ</code>
         </div>
         <p>This is completely <strong>optional and not mandatory</strong>! Feel free to add it to your display name starting now (no rush if your free rename is still on cooldown).</p>
-        <p style="font-size: 12.5px; color: #7a6e72;">
-          <em>Note: In-game, the symbol counts as <strong>10 characters</strong> + <strong>1 space</strong> = <strong>11 characters</strong> out of the <strong>20-character</strong> limit, leaving up to <strong>9 characters</strong> for your name.</em>
+        <p style="font-size: 12px; color: #76686d;">
+          <em>In-game limit: <strong>20 chars</strong> max (symbol = <strong>10 chars</strong> + space = <strong>1 char</strong> → up to <strong>9 chars</strong> for your name).</em>
         </p>
       </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-modal-copy" onclick="copySymbolOnly()">Copy Symbol Only: ིྀིઇଓ</button>
-        <button type="button" class="btn-modal-close" onclick="closeModal()">Got it — Create My Display Name ✿</button>
+      <div class="modal-btns">
+        <button type="button" class="btn-green-pixel" onclick="copySymbolOnly()">Copy Symbol Only: ིྀིઇଓ</button>
+        <button type="button" class="btn-pink-pixel" onclick="closeModal()">Got It — Open Name Maker</button>
       </div>
     </div>
   </div>
 
-  <!-- MAIN GENERATOR CARD -->
-  <main class="container">
-    <div class="top-badge-row">
-      <span class="status-pill">🔒 Voting Closed</span>
-      <button type="button" class="reopen-btn" onclick="openModal()">📢 View Results</button>
+  <!-- MAIN PIXEL GENERATOR -->
+  <main class="pixel-panel">
+    <div class="top-bar">
+      <span class="pixel-badge">[ VOTING CLOSED ]</span>
+      <button type="button" class="pixel-btn-sm" onclick="openModal()">[ VIEW RESULTS ]</button>
     </div>
 
-    <h1>୨୧ EternalBloom Name Maker</h1>
+    <h1>ིྀིઇଓ EternalBloom Name Maker</h1>
     <p class="subtitle">
-      Enter your display name below to automatically attach the winning guild symbol (<strong>Back</strong> position with 1 space) and check the 20-character in-game limit.
+      Type your display name below to automatically attach the winning symbol (<strong>Back</strong> position + 1 space) within the 20-character in-game limit.
     </p>
 
-    <div class="winner-banner">
-      <div class="winner-info">
-        <small>Winning Symbol (33.3% • Back)</small>
+    <div class="winner-box">
+      <div class="winner-meta">
+        <small>Winner (33.3% • Back)</small>
         <strong>Name ིྀིઇଓ</strong>
       </div>
-      <button type="button" class="copy-symbol-mini" onclick="copySymbolOnly()">Copy ིྀིઇଓ</button>
+      <button type="button" class="copy-mini-btn" onclick="copySymbolOnly()">Copy ིྀིઇଓ</button>
     </div>
 
-    <div class="form-group">
+    <div class="field-group">
       <label for="memberName">Your Display Name</label>
       <input
         type="text"
         id="memberName"
-        class="name-input"
-        placeholder="Type your display name (max 9 chars)"
+        class="pixel-input"
+        placeholder="Enter display name (max 9 chars)"
         oninput="updatePreview()"
       />
-      <p class="helper-note">
-        In-game count: symbol = <strong>10 chars</strong> + space = <strong>1 char</strong> (<strong>11 chars</strong> total) • Max name = <strong>9 chars</strong> (20 chars limit).
+      <p class="helper-text">
+        Symbol = <strong>10 chars</strong> + space = <strong>1 char</strong> (<strong>11 chars</strong>) • Max name = <strong>9 chars</strong> (<strong>20 chars</strong> total).
       </p>
     </div>
 
-    <div class="preview-card">
-      <div class="preview-header">
-        <span>COPYABLE DISPLAY NAME</span>
-        <span id="charCounter" class="char-badge char-ok">11 / 20 chars</span>
+    <div class="preview-panel">
+      <div class="preview-top">
+        <span>[ COPYABLE DISPLAY NAME ]</span>
+        <span id="charCounter" class="counter-pill counter-ok">11 / 20 CHARS</span>
       </div>
-      <div id="finalPreview" class="preview-box">YourName ིྀིઇଓ</div>
-      <div class="space-tip">
-        1 space is automatically included between your name and the symbol (visual spacing may look tight due to the leading mark).
-      </div>
+      <div id="finalPreview" class="preview-screen">YourName ིྀིઇଓ</div>
+      <p class="space-note">
+        1 space is included between your name and the symbol (spacing may look tight on desktop screens due to the leading combining mark).
+      </p>
     </div>
 
-    <div id="warningBox" class="warning-box">
-      ⚠️ Your display name is <strong id="overCount">0</strong> character(s) over the <strong>20-character</strong> in-game limit! Shorten your name to <strong>9 characters</strong> or use the quick trim button below:
+    <div id="alertPanel" class="alert-panel">
+      ⚠️ Your display name is <strong id="overCount">0</strong> character(s) over the <strong>20-character</strong> limit! Shorten your name to <strong>9 characters</strong> or click below:
       <br />
-      <button type="button" class="trim-btn" onclick="trimToMax()">✂️ Trim Name to 9 Characters</button>
+      <button type="button" class="trim-action" onclick="trimToMax()">[ TRIM TO 9 CHARS ]</button>
     </div>
 
-    <button type="button" class="btn-primary" onclick="copyFullName()">
-      📋 Copy Name + Symbol
+    <button type="button" class="pixel-btn-main" onclick="copyFullName()">
+      [ COPY NAME + SYMBOL ]
     </button>
-    <div id="toastMsg" class="toast"></div>
+    <div id="toastLine" class="toast-line"></div>
   </main>
 
   <script>
@@ -507,15 +540,13 @@
     const SPACE = ' ';
     const SUFFIX = SPACE + WINNING_SYMBOL;
 
-    // In-game character weights
     const INGAME_SYMBOL_CHARS = 10;
     const INGAME_SPACE_CHARS = 1;
     const INGAME_SUFFIX_CHARS = INGAME_SYMBOL_CHARS + INGAME_SPACE_CHARS; // 11
     const MAX_CHARS = 20;
     const MAX_NAME_CHARS = MAX_CHARS - INGAME_SUFFIX_CHARS; // 9
 
-    function getInGameNameLength(name) {
-      // Count visible characters/graphemes cleanly
+    function getNameCharCount(name) {
       if (typeof Intl !== 'undefined' && Intl.Segmenter) {
         const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
         return [...segmenter.segment(name)].length;
@@ -542,35 +573,35 @@
       const displayName = rawName || 'YourName';
       const combined = displayName + SUFFIX;
 
-      const nameChars = rawName ? getInGameNameLength(rawName) : 0;
-      const totalInGameChars = INGAME_SUFFIX_CHARS + nameChars;
+      const nameChars = rawName ? getNameCharCount(rawName) : 0;
+      const totalChars = INGAME_SUFFIX_CHARS + nameChars;
 
       document.getElementById('finalPreview').textContent = combined;
 
       const counterEl = document.getElementById('charCounter');
-      const warningBox = document.getElementById('warningBox');
+      const alertPanel = document.getElementById('alertPanel');
 
       if (!rawName) {
-        counterEl.textContent = `11 / 20 chars (9 left)`;
-        counterEl.className = 'char-badge char-ok';
-        warningBox.classList.remove('visible');
-      } else if (totalInGameChars <= MAX_CHARS) {
-        const left = MAX_CHARS - totalInGameChars;
-        counterEl.textContent = `${totalInGameChars} / 20 chars (${left} left)`;
-        counterEl.className = 'char-badge char-ok';
-        warningBox.classList.remove('visible');
+        counterEl.textContent = '11 / 20 CHARS (9 LEFT)';
+        counterEl.className = 'counter-pill counter-ok';
+        alertPanel.classList.remove('visible');
+      } else if (totalChars <= MAX_CHARS) {
+        const left = MAX_CHARS - totalChars;
+        counterEl.textContent = `${totalChars} / 20 CHARS (${left} LEFT)`;
+        counterEl.className = 'counter-pill counter-ok';
+        alertPanel.classList.remove('visible');
       } else {
-        const over = totalInGameChars - MAX_CHARS;
-        counterEl.textContent = `${totalInGameChars} / 20 chars (+${over} over!)`;
-        counterEl.className = 'char-badge char-over';
+        const over = totalChars - MAX_CHARS;
+        counterEl.textContent = `${totalChars} / 20 CHARS (+${over} OVER)`;
+        counterEl.className = 'counter-pill counter-over';
         document.getElementById('overCount').textContent = over;
-        warningBox.classList.add('visible');
+        alertPanel.classList.add('visible');
       }
     }
 
     function trimToMax() {
-      const nameInput = document.getElementById('memberName');
-      const raw = nameInput.value.trim();
+      const input = document.getElementById('memberName');
+      const raw = input.value.trim();
       let chars;
       if (typeof Intl !== 'undefined' && Intl.Segmenter) {
         const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
@@ -579,52 +610,52 @@
         chars = [...raw];
       }
       const trimmed = chars.slice(0, MAX_NAME_CHARS).join('').trim();
-      nameInput.value = trimmed;
+      input.value = trimmed;
       updatePreview();
-      showToast('✂️ Trimmed to ' + getInGameNameLength(trimmed) + ' chars (20/20 total)!');
+      showToast(`✂️ Trimmed to ${getNameCharCount(trimmed)} chars (20/20 total)!`);
     }
 
     function copyFullName() {
       const rawName = document.getElementById('memberName').value.trim();
       if (!rawName) {
-        showToast('⚠️ Please type your display name first (or use "Copy ིྀིઇଓ").');
+        showToast('⚠️ Please type your display name first.');
         document.getElementById('memberName').focus();
         return;
       }
       const combined = rawName + SUFFIX;
-      const totalInGameChars = INGAME_SUFFIX_CHARS + getInGameNameLength(rawName);
-      copyText(combined, `✅ Copied "${combined}" (${totalInGameChars}/20 in-game chars)!`);
+      const totalChars = INGAME_SUFFIX_CHARS + getNameCharCount(rawName);
+      copyText(combined, `✅ Copied "${combined}" (${totalChars}/20 chars)!`);
     }
 
     function copySymbolOnly() {
-      copyText(WINNING_SYMBOL, `✅ Copied symbol "${WINNING_SYMBOL}" to clipboard!`);
+      copyText(WINNING_SYMBOL, `✅ Copied symbol "${WINNING_SYMBOL}"!`);
     }
 
-    function copyText(text, successMessage) {
+    function copyText(text, successMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
-          showToast(successMessage);
+          showToast(successMsg);
         }).catch(() => {
-          fallbackCopy(text, successMessage);
+          fallbackCopy(text, successMsg);
         });
       } else {
-        fallbackCopy(text, successMessage);
+        fallbackCopy(text, successMsg);
       }
     }
 
-    function fallbackCopy(text, successMessage) {
+    function fallbackCopy(text, successMsg) {
       const temp = document.createElement('textarea');
       temp.value = text;
       document.body.appendChild(temp);
       temp.select();
       document.execCommand('copy');
       document.body.removeChild(temp);
-      showToast(successMessage);
+      showToast(successMsg);
     }
 
     let toastTimer;
     function showToast(msg) {
-      const el = document.getElementById('toastMsg');
+      const el = document.getElementById('toastLine');
       el.textContent = msg;
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
