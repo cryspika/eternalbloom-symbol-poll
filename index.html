@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ིྀིઇଓ EternalBloom — Guild Display Name Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-pattern: radial-gradient(#f2d7e1 1.5px, transparent 1.5px),
@@ -20,6 +23,8 @@
       --pixel-border: #382e32;
       --danger: #c93b3b;
       --danger-soft: #fde8e8;
+      --body-font: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --pixel-font: 'Silkscreen', 'Segoe UI', system-ui, sans-serif;
     }
 
     * {
@@ -39,7 +44,7 @@
       justify-content: center;
       align-items: center;
       padding: 20px;
-      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--body-font);
     }
 
     .pixel-panel {
@@ -79,10 +84,10 @@
       color: var(--green-dark);
       border: 2px solid var(--pixel-border);
       box-shadow: 2px 2px 0px var(--pixel-border);
-      font-family: inherit;
-      font-size: 12px;
+      font-family: var(--pixel-font);
+      font-size: 11px;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 6px 10px;
       cursor: pointer;
     }
 
@@ -96,11 +101,12 @@
     }
 
     h1 {
-      font-size: 22px;
-      font-weight: 800;
-      line-height: 1.3;
+      font-family: var(--pixel-font);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
       color: var(--ink);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       word-break: break-word;
     }
 
@@ -144,10 +150,10 @@
       color: var(--pink-dark);
       border: 2px solid var(--pixel-border);
       box-shadow: 2px 2px 0px var(--pixel-border);
-      font-family: inherit;
-      font-size: 12.5px;
+      font-family: var(--pixel-font);
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 7px 11px;
+      padding: 7px 10px;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -180,7 +186,7 @@
       box-shadow: inset 2px 2px 0px rgba(56, 46, 50, 0.08);
       background: #ffffff;
       color: var(--ink);
-      font-family: inherit;
+      font-family: var(--body-font);
       font-size: 15px;
       outline: none;
     }
@@ -237,6 +243,7 @@
       background: #ffffff;
       border: 2px solid var(--pixel-border);
       padding: 14px 12px;
+      font-family: var(--body-font);
       font-size: 19px;
       font-weight: 700;
       text-align: center;
@@ -278,10 +285,10 @@
       color: #8f1d1d;
       border: 2px solid var(--pixel-border);
       box-shadow: 2px 2px 0px var(--pixel-border);
-      font-family: inherit;
-      font-size: 12px;
+      font-family: var(--pixel-font);
+      font-size: 11px;
       font-weight: 700;
-      padding: 6px 11px;
+      padding: 6px 10px;
       cursor: pointer;
     }
 
@@ -296,11 +303,11 @@
       color: var(--ink);
       border: 2px solid var(--pixel-border);
       box-shadow: 4px 4px 0px var(--pixel-border);
-      font-family: inherit;
-      font-size: 14.5px;
+      font-family: var(--pixel-font);
+      font-size: 13.5px;
       font-weight: 700;
       letter-spacing: 0.2px;
-      padding: 13px 16px;
+      padding: 14px 16px;
       cursor: pointer;
     }
 
@@ -349,7 +356,7 @@
       border: 3px solid var(--pixel-border);
       box-shadow: 6px 6px 0px var(--green-primary), 9px 9px 0px var(--pixel-border);
       padding: 22px 20px;
-      font-family: inherit;
+      font-family: var(--body-font);
     }
 
     .modal-chip {
@@ -365,9 +372,10 @@
     }
 
     .modal-box h2 {
-      font-size: 20px;
-      font-weight: 800;
-      line-height: 1.3;
+      font-family: var(--pixel-font);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
       margin-bottom: 10px;
       word-break: break-word;
     }
@@ -396,7 +404,7 @@
       border: 2px solid var(--pixel-border);
       padding: 4px 8px;
       margin-top: 6px;
-      font-family: inherit;
+      font-family: var(--body-font);
       font-weight: 700;
       color: var(--pink-dark);
     }
@@ -414,10 +422,10 @@
       color: var(--green-dark);
       border: 2px solid var(--pixel-border);
       box-shadow: 3px 3px 0px var(--pixel-border);
-      font-family: inherit;
-      font-size: 13.5px;
+      font-family: var(--pixel-font);
+      font-size: 12px;
       font-weight: 700;
-      padding: 11px 12px;
+      padding: 12px;
       cursor: pointer;
     }
 
@@ -432,10 +440,10 @@
       color: var(--ink);
       border: 2px solid var(--pixel-border);
       box-shadow: 3px 3px 0px var(--pixel-border);
-      font-family: inherit;
-      font-size: 13.5px;
+      font-family: var(--pixel-font);
+      font-size: 12px;
       font-weight: 700;
-      padding: 11px 12px;
+      padding: 12px;
       cursor: pointer;
     }
 
@@ -466,7 +474,7 @@
       </div>
       <div class="modal-btns">
         <button type="button" class="btn-green-pixel" onclick="copySymbolOnly()">Copy Symbol Only: ིྀིઇଓ</button>
-        <button type="button" class="btn-pink-pixel" onclick="closeModal()">Got It — Create My Display Name</button>
+        <button type="button" class="btn-pink-pixel" onclick="closeModal()">Got It — Create My Name</button>
       </div>
     </div>
   </div>
@@ -519,11 +527,11 @@
     <div id="alertPanel" class="alert-panel">
       ⚠️ Your display name is <strong id="overCount">0</strong> character(s) over the <strong>20-character</strong> limit! Shorten your name to <strong>9 characters</strong> or click below:
       <br />
-      <button type="button" class="trim-action" onclick="trimToMax()">Trim Name to 9 Characters</button>
+      <button type="button" class="trim-action" onclick="trimToMax()">Trim Name to 9 Chars</button>
     </div>
 
     <button type="button" class="pixel-btn-main" onclick="copyFullName()">
-      📋 Copy Name + Symbol
+      Copy Name + Symbol
     </button>
     <div id="toastLine" class="toast-line"></div>
   </main>
